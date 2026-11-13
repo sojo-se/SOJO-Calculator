@@ -1,0 +1,74 @@
+package se.sojo.calculator
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+/** Entry point used by Android, iOS, JavaScript and WasmJS. */
+@Composable
+fun App() {
+    CalculatorTheme {
+        CalculatorApp()
+    }
+}
+
+/**
+ * The shared calculator surface. The desktop app wraps this in a custom
+ * undecorated window with its own close button.
+ */
+@Composable
+fun CalculatorApp(modifier: Modifier = Modifier) {
+    val region = remember { systemRegionalSettings() }
+    val engine = remember(region) { CalculatorEngine(region) }
+    var state by remember { mutableStateOf(engine.state) }
+    var showHistory by remember { mutableStateOf(false) }
+
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+        ) {
+            if (showHistory) {
+                HistoryView(
+                    state = state,
+                    onBack = { showHistory = false },
+                    onClear = {
+                        engine.clearHistory()
+                        state = engine.state
+                    },
+                    onDelete = { id ->
+                        engine.deleteHistory(id)
+                        state = engine.state
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                CalculatorView(
+                    engine = engine,
+                    state = state,
+                    region = region,
+                    onStateChanged = { state = engine.state },
+                    onOpenHistory = { showHistory = true },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+}

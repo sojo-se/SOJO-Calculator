@@ -1,0 +1,311 @@
+package se.sojo.calculator
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class CalculatorEngineTest {
+
+    private val dotRegion = RegionalSettings(decimalSeparator = '.', groupingSeparator = '\u0000')
+
+    private fun engine() = CalculatorEngine(dotRegion)
+
+    private fun CalculatorEngine.enter(text: String): CalculatorEngine {
+        text.forEach { character ->
+            when (character) {
+                '.' -> inputDecimalSeparator()
+                '-' -> toggleSign()
+                else -> inputDigit(character)
+            }
+        }
+        return this
+    }
+
+    private fun CalculatorEngine.operator(operator: Operator): CalculatorEngine =
+        apply { setOperator(operator) }
+
+    private fun CalculatorEngine.unary(operation: UnaryOperation): CalculatorEngine =
+        apply { applyUnary(operation) }
+
+    private fun CalculatorEngine.equalsNow(): CalculatorEngine = apply { equals() }
+
+    @Test
+    fun addsDecimalsWithoutFloatingPointRoundingErrors() {
+        val calculator = engine()
+            .enter("0.1")
+            .operator(Operator.ADD)
+            .enter("0.2")
+            .equalsNow()
+
+        assertEquals("0.3", calculator.state.display)
+        assertEquals("0.1 + 0.2 =", calculator.state.expression)
+        assertEquals("0.3", calculator.state.history.first().result)
+    }
+
+    @Test
+    fun keepsArbitraryPrecision() {
+        val calculator = engine()
+            .enter("9999999999999999")
+            .operator(Operator.ADD)
+            .enter("1")
+            .equalsNow()
+
+        assertEquals("10000000000000000", calculator.state.display)
+    }
+
+    @Test
+    fun raisesToPower() {
+        val calculator = engine()
+            .enter("5")
+            .operator(Operator.POWER)
+            .enter("3")
+            .equalsNow()
+
+        assertEquals("125", calculator.state.display)
+        assertEquals("5 ^ 3 =", calculator.state.history.first().expression)
+    }
+
+    @Test
+    fun squaresAndCubes() {
+        val square = engine().enter("9").unary(UnaryOperation.SQUARE)
+        assertEquals("81", square.state.display)
+        assertEquals("9²", square.state.expression)
+
+        val cube = engine().enter("2").unary(UnaryOperation.CUBE)
+        assertEquals("8", cube.state.display)
+        assertEquals("2³", cube.state.expression)
+    }
+
+    @Test
+    fun takesRoots() {
+        val squareRoot = engine().enter("9").unary(UnaryOperation.SQUARE_ROOT)
+        assertEquals("3", squareRoot.state.display)
+
+        val cubeRoot = engine().enter("27").unary(UnaryOperation.CUBE_ROOT)
+        assertEquals("3", cubeRoot.state.display)
+    }
+
+    @Test
+    fun takesReciprocal() {
+        val calculator = engine().enter("4").unary(UnaryOperation.RECIPROCAL)
+        assertEquals("0.25", calculator.state.display)
+        assertEquals("1/(4)", calculator.state.expression)
+    }
+
+    @Test
+    fun calculatesModulo() {
+        val calculator = engine()
+            .enter("56")
+            .operator(Operator.MOD)
+            .enter("9")
+            .equalsNow()
+
+        assertEquals("2", calculator.state.display)
+        assertEquals("56 mod 9 =", calculator.state.history.first().expression)
+    }
+
+    @Test
+    fun percentEvaluatesImmediatelyInContext() {
+        val addition = engine()
+            .enter("200")
+            .operator(Operator.ADD)
+            .enter("10")
+            .unary(UnaryOperation.PERCENT)
+
+        assertEquals("220", addition.state.display)
+        assertEquals("200 + 10% =", addition.state.expression)
+        assertEquals(1, addition.state.history.size)
+
+        val subtraction = engine()
+            .enter("200")
+            .operator(Operator.SUBTRACT)
+            .enter("10")
+            .unary(UnaryOperation.PERCENT)
+
+        assertEquals("180", subtraction.state.display)
+        assertEquals("200 − 10% =", subtraction.state.expression)
+        assertEquals("180", subtraction.state.history.first().result)
+    }
+
+    @Test
+    fun longDivisionIsRoundedForTheDisplay() {
+        val calculator = engine()
+            .enter("1")
+            .operator(Operator.DIVIDE)
+            .enter("3")
+            .equalsNow()
+
+        assertEquals("0.3333333333333333", calculator.state.display)
+        assertEquals("0.3333333333333333", calculator.state.history.first().result)
+    }
+
+    @Test
+    fun chainedOperatorDoesNotCreateIntermediateHistory() {
+        val calculator = engine()
+            .enter("5")
+            .operator(Operator.ADD)
+            .enter("6")
+            .operator(Operator.SUBTRACT)
+
+        assertTrue(calculator.state.history.isEmpty())
+        assertEquals("11", calculator.state.display)
+
+        calculator.enter("4").equalsNow()
+        assertEquals("7", calculator.state.display)
+        assertEquals("11 − 4 =", calculator.state.history.single().expression)
+    }
+
+    @Test
+    fun storesRecallsAddsAndSubtractsMemory() {
+        val calculator = engine()
+            .enter("42")
+            .apply { memoryStore() }
+
+        assertTrue(calculator.state.memoryActive)
+
+        calculator.clearEntryOrAll()
+        calculator.memoryRecall()
+        assertEquals("42", calculator.state.display)
+
+        calculator.enter("8").apply { memoryAdd() }
+        calculator.memoryRecall()
+        assertEquals("50", calculator.state.display)
+
+        calculator.enter("3").apply { memorySubtract() }
+        calculator.memoryRecall()
+        assertEquals("47", calculator.state.display)
+
+        calculator.memoryClear()
+        assertFalse(calculator.state.memoryActive)
+    }
+
+    @Test
+    fun usesSystemStyleSeparatorsForDisplay() {
+        val regional = RegionalSettings(
+            decimalSeparator = ',',
+            groupingSeparator = '\u00A0',
+        )
+        val calculator = CalculatorEngine(regional)
+            .enter("1234.5")
+
+        assertEquals("1\u00A0234,5", calculator.state.display)
+
+        calculator.operator(Operator.ADD).enter("1").equalsNow()
+        assertEquals("1\u00A0235,5", calculator.state.display)
+        assertEquals("1\u00A0234,5 + 1 =", calculator.state.expression)
+    }
+
+    @Test
+    fun chainedOperationsUseTheIntermediateResult() {
+        val calculator = engine()
+            .enter("2")
+            .operator(Operator.ADD)
+            .enter("3")
+            .operator(Operator.MULTIPLY)
+            .enter("4")
+            .equalsNow()
+
+        assertEquals("20", calculator.state.display)
+    }
+
+    @Test
+    fun repeatedEqualsRepeatsTheLastOperation() {
+        val calculator = engine()
+            .enter("5")
+            .operator(Operator.ADD)
+            .enter("3")
+            .equalsNow()
+
+        assertEquals("8", calculator.state.display)
+
+        calculator.equalsNow()
+        assertEquals("11", calculator.state.display)
+        assertEquals(2, calculator.state.history.size)
+    }
+
+    @Test
+    fun clearEntryThenClearAll() {
+        val calculator = engine()
+            .enter("12")
+            .operator(Operator.ADD)
+            .enter("7")
+
+        calculator.clearEntryOrAll()
+        assertEquals("0", calculator.state.display)
+        assertEquals("12 +", calculator.state.expression)
+
+        calculator.clearEntryOrAll()
+        assertEquals("0", calculator.state.display)
+        assertEquals("", calculator.state.expression)
+    }
+
+    @Test
+    fun divisionByZeroShowsAnErrorAndKeepsHistory() {
+        val calculator = engine()
+            .enter("7")
+            .operator(Operator.DIVIDE)
+            .enter("0")
+            .equalsNow()
+
+        assertTrue(calculator.state.isError)
+        assertEquals("Error", calculator.state.display)
+        assertEquals("Cannot divide by zero", calculator.state.expression)
+
+        calculator.enter("5")
+        assertEquals("5", calculator.state.display)
+        assertFalse(calculator.state.isError)
+    }
+
+    @Test
+    fun historyCanBeDeletedAndCleared() {
+        val calculator = engine()
+            .enter("1")
+            .operator(Operator.ADD)
+            .enter("1")
+            .equalsNow()
+            .enter("2")
+            .operator(Operator.MULTIPLY)
+            .enter("3")
+            .equalsNow()
+
+        assertEquals(2, calculator.state.history.size)
+        val id = calculator.state.history.first().id
+        calculator.deleteHistory(id)
+        assertEquals(1, calculator.state.history.size)
+
+        calculator.clearHistory()
+        assertTrue(calculator.state.history.isEmpty())
+    }
+
+    @Test
+    fun piIsRoundedForTheDisplay() {
+        val calculator = engine().apply { inputPi() }
+
+        assertEquals("3.141592653589793", calculator.state.display)
+        assertEquals("π", calculator.state.expression)
+    }
+
+    @Test
+    fun derivesSeparatorsFromLocalizedSample() {
+        val swedish = regionalSettingsFromSample("1\u00A0234,5")
+        assertEquals(',', swedish.decimalSeparator)
+        assertEquals('\u00A0', swedish.groupingSeparator)
+        assertEquals(3, swedish.groupingSize)
+
+        val plain = regionalSettingsFromSample("1234.5")
+        assertEquals('.', plain.decimalSeparator)
+        assertEquals('\u0000', plain.groupingSeparator)
+        assertFalse(plain.usesGrouping)
+    }
+
+    @Test
+    fun randomValueIsBetweenZeroAndOne() {
+        repeat(20) {
+            val calculator = engine().apply { inputRandom() }
+            val value = calculator.state.display.toDouble()
+            assertTrue(value >= 0.0)
+            assertTrue(value < 1.0)
+        }
+    }
+}

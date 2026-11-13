@@ -1,0 +1,556 @@
+package se.sojo.calculator
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private sealed interface CalculatorKey {
+    data class Digit(val value: Char) : CalculatorKey
+    data object Decimal : CalculatorKey
+    data object ToggleSign : CalculatorKey
+    data class OperatorKey(val value: Operator) : CalculatorKey
+    data object Equals : CalculatorKey
+    data object Backspace : CalculatorKey
+    data object Clear : CalculatorKey
+    data class Unary(val value: UnaryOperation) : CalculatorKey
+    data object Pi : CalculatorKey
+    data object Random : CalculatorKey
+    data class Memory(val value: MemoryKey) : CalculatorKey
+}
+
+private enum class MemoryKey {
+    CLEAR,
+    RECALL,
+    STORE,
+    ADD,
+    SUBTRACT,
+}
+
+@Composable
+internal fun CalculatorView(
+    engine: CalculatorEngine,
+    state: CalculatorState,
+    region: RegionalSettings,
+    onStateChanged: () -> Unit,
+    onOpenHistory: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val onKey: (CalculatorKey) -> Unit = { key ->
+        when (key) {
+            is CalculatorKey.Digit -> engine.inputDigit(key.value)
+            CalculatorKey.Decimal -> engine.inputDecimalSeparator()
+            CalculatorKey.ToggleSign -> engine.toggleSign()
+            is CalculatorKey.OperatorKey -> engine.setOperator(key.value)
+            CalculatorKey.Equals -> engine.equals()
+            CalculatorKey.Backspace -> engine.backspace()
+            CalculatorKey.Clear -> engine.clearEntryOrAll()
+            is CalculatorKey.Unary -> engine.applyUnary(key.value)
+            CalculatorKey.Pi -> engine.inputPi()
+            CalculatorKey.Random -> engine.inputRandom()
+            is CalculatorKey.Memory -> when (key.value) {
+                MemoryKey.CLEAR -> engine.memoryClear()
+                MemoryKey.RECALL -> engine.memoryRecall()
+                MemoryKey.STORE -> engine.memoryStore()
+                MemoryKey.ADD -> engine.memoryAdd()
+                MemoryKey.SUBTRACT -> engine.memorySubtract()
+            }
+        }
+        onStateChanged()
+    }
+
+    BoxWithConstraints(modifier = modifier) {
+        val landscape = maxWidth > maxHeight
+
+        if (landscape) {
+            Row(Modifier.fillMaxSize()) {
+                DisplayPanel(
+                    state = state,
+                    onOpenHistory = onOpenHistory,
+                    modifier = Modifier
+                        .weight(0.42f)
+                        .fillMaxHeight(),
+                )
+
+                Spacer(Modifier.width(12.dp))
+
+                Keypad(
+                    decimalSeparator = region.decimalSeparator,
+                    onKey = onKey,
+                    spacing = 6.dp,
+                    modifier = Modifier
+                        .weight(0.58f)
+                        .fillMaxHeight(),
+                )
+            }
+        } else {
+            Column(Modifier.fillMaxSize()) {
+                DisplayPanel(
+                    state = state,
+                    onOpenHistory = onOpenHistory,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1.05f),
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                Keypad(
+                    decimalSeparator = region.decimalSeparator,
+                    onKey = onKey,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(2.3f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DisplayPanel(
+    state: CalculatorState,
+    onOpenHistory: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val palette = LocalCalculatorPalette.current
+
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(26.dp),
+        color = palette.displayBackground,
+    ) {
+        Box(Modifier.fillMaxSize()) {
+            if (state.memoryActive) {
+                Text(
+                    text = "M",
+                    color = palette.memoryContent,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(start = 18.dp, top = 12.dp),
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 8.dp)
+                    .size(38.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onOpenHistory),
+                contentAlignment = Alignment.Center,
+            ) {
+                ChevronIcon(
+                    up = false,
+                    color = palette.displayContent.copy(alpha = 0.8f),
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .padding(start = 20.dp, end = 20.dp, bottom = 18.dp),
+                horizontalAlignment = Alignment.End,
+            ) {
+                if (state.expression.isNotBlank()) {
+                    Text(
+                        text = state.expression,
+                        color = if (state.isError) {
+                            palette.deleteButton
+                        } else {
+                            palette.expressionContent
+                        },
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = 14.sp,
+                            maxFontSize = 20.sp,
+                            stepSize = 1.sp,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                }
+
+                Text(
+                    text = state.display,
+                    color = if (state.isError) palette.deleteContent else palette.displayContent,
+                    autoSize = TextAutoSize.StepBased(
+                        minFontSize = 12.sp,
+                        maxFontSize = 64.sp,
+                        stepSize = 1.sp,
+                    ),
+                    fontWeight = FontWeight.Normal,
+                    maxLines = 1,
+                    overflow = TextOverflow.Clip,
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Keypad(
+    decimalSeparator: Char,
+    onKey: (CalculatorKey) -> Unit,
+    modifier: Modifier = Modifier,
+    spacing: Dp = 8.dp,
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(spacing),
+    ) {
+        KeyRow(Modifier.weight(0.8f)) {
+            Key("MC", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.CLEAR)) })
+            Key("MR", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.RECALL)) })
+            Key("MS", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.STORE)) })
+            Key("M+", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.ADD)) })
+            Key("M−", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.SUBTRACT)) })
+        }
+
+        KeyRow(Modifier.weight(0.8f)) {
+            Key("^", KeyStyle.Function, { onKey(CalculatorKey.OperatorKey(Operator.POWER)) })
+            Key("x³", KeyStyle.Function, { onKey(CalculatorKey.Unary(UnaryOperation.CUBE)) })
+            Key("∛", KeyStyle.Function, { onKey(CalculatorKey.Unary(UnaryOperation.CUBE_ROOT)) })
+            Key("π", KeyStyle.Function, { onKey(CalculatorKey.Pi) })
+            Key("rnd", KeyStyle.Function, { onKey(CalculatorKey.Random) })
+        }
+
+        KeyRow(Modifier.weight(0.8f)) {
+            Key("1/x", KeyStyle.Function, { onKey(CalculatorKey.Unary(UnaryOperation.RECIPROCAL)) })
+            Key("x²", KeyStyle.Function, { onKey(CalculatorKey.Unary(UnaryOperation.SQUARE)) })
+            Key("√", KeyStyle.Function, { onKey(CalculatorKey.Unary(UnaryOperation.SQUARE_ROOT)) })
+            Key("mod", KeyStyle.Function, { onKey(CalculatorKey.OperatorKey(Operator.MOD)) })
+            Key("%", KeyStyle.Function, { onKey(CalculatorKey.Unary(UnaryOperation.PERCENT)) })
+        }
+
+        KeyRow(Modifier.weight(1f)) {
+            DigitKey('7', onKey)
+            DigitKey('8', onKey)
+            DigitKey('9', onKey)
+            Key("DEL", KeyStyle.Delete, { onKey(CalculatorKey.Backspace) })
+            Key("CE/C", KeyStyle.Clear, { onKey(CalculatorKey.Clear) })
+        }
+
+        KeyRow(Modifier.weight(1f)) {
+            DigitKey('4', onKey)
+            DigitKey('5', onKey)
+            DigitKey('6', onKey)
+            Key(Operator.MULTIPLY.symbol, KeyStyle.Operator, {
+                onKey(CalculatorKey.OperatorKey(Operator.MULTIPLY))
+            })
+            Key(Operator.DIVIDE.symbol, KeyStyle.Operator, {
+                onKey(CalculatorKey.OperatorKey(Operator.DIVIDE))
+            })
+        }
+
+        KeyRow(Modifier.weight(1f)) {
+            DigitKey('1', onKey)
+            DigitKey('2', onKey)
+            DigitKey('3', onKey)
+            Key(Operator.ADD.symbol, KeyStyle.Operator, {
+                onKey(CalculatorKey.OperatorKey(Operator.ADD))
+            })
+            Key(Operator.SUBTRACT.symbol, KeyStyle.Operator, {
+                onKey(CalculatorKey.OperatorKey(Operator.SUBTRACT))
+            })
+        }
+
+        KeyRow(Modifier.weight(1f)) {
+            DigitKey('0', onKey)
+            Key(decimalSeparator.toString(), KeyStyle.Number, { onKey(CalculatorKey.Decimal) })
+            Key("+/−", KeyStyle.Number, { onKey(CalculatorKey.ToggleSign) })
+            Key(
+                label = "=",
+                style = KeyStyle.Equals,
+                onClick = { onKey(CalculatorKey.Equals) },
+                weight = 2f,
+            )
+        }
+    }
+}
+
+@Composable
+private fun RowScope.DigitKey(
+    digit: Char,
+    onKey: (CalculatorKey) -> Unit,
+) {
+    Key(digit.toString(), KeyStyle.Number, { onKey(CalculatorKey.Digit(digit)) })
+}
+
+@Composable
+private fun ColumnScope.KeyRow(
+    modifier: Modifier = Modifier,
+    content: @Composable RowScope.() -> Unit,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        content = content,
+    )
+}
+
+@Composable
+private fun RowScope.Key(
+    label: String,
+    style: KeyStyle,
+    onClick: () -> Unit,
+    weight: Float = 1f,
+) {
+    val palette = LocalCalculatorPalette.current
+    val container = when (style) {
+        KeyStyle.Function -> palette.functionButton
+        KeyStyle.Number -> palette.numberButton
+        KeyStyle.Operator -> palette.operatorButton
+        KeyStyle.Delete -> palette.deleteButton
+        KeyStyle.Clear -> palette.clearButton
+        KeyStyle.Equals -> palette.equalsButton
+    }
+    val content = when (style) {
+        KeyStyle.Function -> palette.functionContent
+        KeyStyle.Number -> palette.numberContent
+        KeyStyle.Operator -> palette.operatorContent
+        KeyStyle.Delete -> palette.deleteContent
+        KeyStyle.Clear -> palette.clearContent
+        KeyStyle.Equals -> palette.equalsContent
+    }
+    val fontSize = when (style) {
+        KeyStyle.Function -> 17.sp
+        KeyStyle.Number -> 24.sp
+        KeyStyle.Operator -> 25.sp
+        KeyStyle.Delete -> 17.sp
+        KeyStyle.Clear -> 17.sp
+        KeyStyle.Equals -> 30.sp
+    }
+
+    Box(
+        modifier = Modifier
+            .weight(weight)
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(12.dp))
+            .background(container)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            color = content,
+            fontSize = fontSize,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+private enum class KeyStyle {
+    Function,
+    Number,
+    Operator,
+    Delete,
+    Clear,
+    Equals,
+}
+
+@Composable
+internal fun HistoryView(
+    state: CalculatorState,
+    onBack: () -> Unit,
+    onClear: () -> Unit,
+    onDelete: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val palette = LocalCalculatorPalette.current
+
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(26.dp),
+        color = palette.displayBackground,
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 6.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onBack),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    ChevronIcon(
+                        up = true,
+                        color = palette.displayContent.copy(alpha = 0.85f),
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onClear),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    TrashIcon(
+                        color = palette.displayContent.copy(alpha = 0.8f),
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+
+                Box(
+                    modifier = Modifier.weight(1f),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "Historik",
+                        color = palette.displayContent,
+                        fontSize = 21.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+
+                Spacer(Modifier.size(44.dp))
+            }
+
+            HorizontalDivider(color = palette.divider)
+
+            if (state.history.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "Ingen historik än",
+                        color = palette.expressionContent,
+                        fontSize = 15.sp,
+                    )
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                ) {
+                    items(state.history, key = { it.id }) { entry ->
+                        HistoryRow(entry = entry, onDelete = onDelete)
+                        HorizontalDivider(color = palette.divider)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HistoryRow(
+    entry: HistoryEntry,
+    onDelete: (Long) -> Unit,
+) {
+    val palette = LocalCalculatorPalette.current
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 10.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .clickable { onDelete(entry.id) },
+            contentAlignment = Alignment.Center,
+        ) {
+            TrashIcon(
+                color = palette.displayContent.copy(alpha = 0.75f),
+                modifier = Modifier.size(24.dp),
+            )
+        }
+
+        Spacer(Modifier.width(6.dp))
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(top = 2.dp, end = 6.dp),
+        ) {
+            Text(
+                text = entry.expression,
+                color = palette.expressionContent,
+                autoSize = TextAutoSize.StepBased(
+                    minFontSize = 14.sp,
+                    maxFontSize = 20.sp,
+                    stepSize = 1.sp,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = entry.result,
+                color = palette.displayContent,
+                autoSize = TextAutoSize.StepBased(
+                    minFontSize = 14.sp,
+                    maxFontSize = 26.sp,
+                    stepSize = 1.sp,
+                ),
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.End,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+

@@ -1,0 +1,104 @@
+package se.sojo.calculator
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+
+internal data class CalculatorPalette(
+    val displayBackground: Color,
+    val displayContent: Color,
+    val expressionContent: Color,
+    val memoryContent: Color,
+    val functionButton: Color,
+    val functionContent: Color,
+    val numberButton: Color,
+    val numberContent: Color,
+    val operatorButton: Color,
+    val operatorContent: Color,
+    val clearButton: Color,
+    val clearContent: Color,
+    val deleteButton: Color,
+    val deleteContent: Color,
+    val equalsButton: Color,
+    val equalsContent: Color,
+    val divider: Color,
+)
+
+private val LightPalette = CalculatorPalette(
+    displayBackground = Color(0xFF16171A),
+    displayContent = Color(0xFFFFFFFF),
+    expressionContent = Color(0xFF9CA2AC),
+    memoryContent = Color(0xFFFFB74D),
+    functionButton = Color(0xFFB8B8B8),
+    functionContent = Color(0xFF1D1F23),
+    numberButton = Color(0xFF3F4B5E),
+    numberContent = Color(0xFFFFFFFF),
+    operatorButton = Color(0xFF23272E),
+    operatorContent = Color(0xFFFFFFFF),
+    clearButton = Color(0xFF1B1E23),
+    clearContent = Color(0xFFFFFFFF),
+    deleteButton = Color(0xFFC62828),
+    deleteContent = Color(0xFFFFFFFF),
+    equalsButton = Color(0xFF1B7A36),
+    equalsContent = Color(0xFFFFFFFF),
+    divider = Color(0xFF2D3037),
+)
+
+private val DarkPalette = CalculatorPalette(
+    displayBackground = Color(0xFF0A0B0D),
+    displayContent = Color(0xFFF4F5F7),
+    expressionContent = Color(0xFF9AA0AA),
+    memoryContent = Color(0xFFFFB74D),
+    functionButton = Color(0xFF2A2F37),
+    functionContent = Color(0xFFF2F3F5),
+    numberButton = Color(0xFF2C3543),
+    numberContent = Color(0xFFF4F5F7),
+    operatorButton = Color(0xFF191D23),
+    operatorContent = Color(0xFFF4F5F7),
+    clearButton = Color(0xFF0D0F12),
+    clearContent = Color(0xFFF4F5F7),
+    deleteButton = Color(0xFFB3261E),
+    deleteContent = Color(0xFFFFFFFF),
+    equalsButton = Color(0xFF1C6E32),
+    equalsContent = Color(0xFFFFFFFF),
+    divider = Color(0xFF24272D),
+)
+
+private val LightScheme = lightColorScheme(
+    primary = LightPalette.equalsButton,
+    onPrimary = LightPalette.equalsContent,
+    background = Color(0xFFF2F2F2),
+    onBackground = Color(0xFF1A1A1A),
+    surface = Color(0xFFF2F2F2),
+    onSurface = Color(0xFF1A1A1A),
+)
+
+private val DarkScheme = darkColorScheme(
+    primary = DarkPalette.equalsButton,
+    onPrimary = DarkPalette.equalsContent,
+    background = Color(0xFF111317),
+    onBackground = Color(0xFFF4F5F7),
+    surface = Color(0xFF111317),
+    onSurface = Color(0xFFF4F5F7),
+)
+
+internal val LocalCalculatorPalette = staticCompositionLocalOf { LightPalette }
+
+@Composable
+fun CalculatorTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    val palette = if (darkTheme) DarkPalette else LightPalette
+    CompositionLocalProvider(LocalCalculatorPalette provides palette) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) DarkScheme else LightScheme,
+            content = content,
+        )
+    }
+}
