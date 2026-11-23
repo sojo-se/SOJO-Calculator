@@ -112,6 +112,24 @@ compose.desktop {
             packageVersion = "1.0.0"
             description = "SOJO Calculator"
             vendor = "SOJO"
+
+            windows {
+                //iconFile.set(project.file("../icons/app.ico"))
+                shortcut = true
+                dirChooser = true
+                menu = true
+                menuGroup = "SOJO.se"
+            }
+            macOS {
+                //iconFile.set(project.file("../icons/app.icns"))
+                dockName = "SOJO Calculator"
+            }
+            linux {
+                //iconFile.set(project.file("../icons/app.png"))
+                debMaintainer = "SOJO.se"
+                menuGroup = "SOJO.se"
+                shortcut = true
+            }
         }
     }
 }
