@@ -17,6 +17,8 @@ Android, iOS and the web targets.
 - Scientific: `^` (power), `x³`, `∛`, `π`, `rnd`, `1/x`, `x²`, `√`, `mod`, `%`.
 - Basic arithmetic with exact decimal addition, subtraction and multiplication.
 - `DEL` backspace and a two-stage `CE/C` key (clear entry, then clear all).
+- Distinct memory, function, number and operator key groups in both themes.
+  `DEL` and `CE/C` share the red clear-key color.
 - Locale-aware decimal and thousands separators, read from the host system.
 - Landscape layout with the display on the left and the keypad on the right.
 
@@ -93,6 +95,19 @@ scheme. The Xcode build phase invokes
 `:composeApp:embedAndSignAppleFrameworkForXcode` through `bash ./gradlew`, so
 the wrapper does not need to be marked executable on Windows.
 
+## Icons
+
+Platform icons are generated from `icons/app.svg` / `icons/generate-icons.ps1`:
+
+- Android adaptive, round and legacy launcher icons
+- iOS `Assets.xcassets/AppIcon.appiconset`
+- Windows `.ico`, macOS `.icns` and Linux `.png` desktop icons
+- JS/WasmJS favicons and Apple touch icon
+
+The desktop `iconFile.set(...)` lines in `composeApp/build.gradle.kts` are
+intentionally commented out. The files already exist in `icons/`, so uncomment
+the line for the platform you are packaging.
+
 ## Layout
 
 ```
@@ -112,6 +127,7 @@ SOJOCalculator/
 │       ├── desktopMain/
 │       ├── jsMain/
 │       └── wasmJsMain/
+├── icons/
 ├── iosApp/
 └── gradle/libs.versions.toml
 ```

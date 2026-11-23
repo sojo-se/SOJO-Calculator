@@ -113,19 +113,21 @@ compose.desktop {
             description = "SOJO Calculator"
             vendor = "SOJO"
 
+            // Platform icon files are in ../icons. Uncomment the iconFile lines
+            // when you are ready to use them in packaged desktop builds.
             windows {
-                //iconFile.set(project.file("../icons/app.ico"))
+                iconFile.set(project.file("../icons/app.ico"))
                 shortcut = true
                 dirChooser = true
                 menu = true
                 menuGroup = "SOJO.se"
             }
             macOS {
-                //iconFile.set(project.file("../icons/app.icns"))
+                iconFile.set(project.file("../icons/app.icns"))
                 dockName = "SOJO Calculator"
             }
             linux {
-                //iconFile.set(project.file("../icons/app.png"))
+                iconFile.set(project.file("../icons/app.png"))
                 debMaintainer = "SOJO.se"
                 menuGroup = "SOJO.se"
                 shortcut = true

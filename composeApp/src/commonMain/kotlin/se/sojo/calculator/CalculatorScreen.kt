@@ -238,11 +238,11 @@ private fun Keypad(
         verticalArrangement = Arrangement.spacedBy(spacing),
     ) {
         KeyRow(Modifier.weight(0.8f)) {
-            Key("MC", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.CLEAR)) })
-            Key("MR", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.RECALL)) })
-            Key("MS", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.STORE)) })
-            Key("M+", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.ADD)) })
-            Key("M−", KeyStyle.Function, { onKey(CalculatorKey.Memory(MemoryKey.SUBTRACT)) })
+            Key("MC", KeyStyle.Memory, { onKey(CalculatorKey.Memory(MemoryKey.CLEAR)) })
+            Key("MR", KeyStyle.Memory, { onKey(CalculatorKey.Memory(MemoryKey.RECALL)) })
+            Key("MS", KeyStyle.Memory, { onKey(CalculatorKey.Memory(MemoryKey.STORE)) })
+            Key("M+", KeyStyle.Memory, { onKey(CalculatorKey.Memory(MemoryKey.ADD)) })
+            Key("M−", KeyStyle.Memory, { onKey(CalculatorKey.Memory(MemoryKey.SUBTRACT)) })
         }
 
         KeyRow(Modifier.weight(0.8f)) {
@@ -336,6 +336,7 @@ private fun RowScope.Key(
 ) {
     val palette = LocalCalculatorPalette.current
     val container = when (style) {
+        KeyStyle.Memory -> palette.memoryButton
         KeyStyle.Function -> palette.functionButton
         KeyStyle.Number -> palette.numberButton
         KeyStyle.Operator -> palette.operatorButton
@@ -344,6 +345,7 @@ private fun RowScope.Key(
         KeyStyle.Equals -> palette.equalsButton
     }
     val content = when (style) {
+        KeyStyle.Memory -> palette.memoryButtonContent
         KeyStyle.Function -> palette.functionContent
         KeyStyle.Number -> palette.numberContent
         KeyStyle.Operator -> palette.operatorContent
@@ -352,6 +354,7 @@ private fun RowScope.Key(
         KeyStyle.Equals -> palette.equalsContent
     }
     val fontSize = when (style) {
+        KeyStyle.Memory -> 17.sp
         KeyStyle.Function -> 17.sp
         KeyStyle.Number -> 24.sp
         KeyStyle.Operator -> 25.sp
@@ -381,6 +384,7 @@ private fun RowScope.Key(
 }
 
 private enum class KeyStyle {
+    Memory,
     Function,
     Number,
     Operator,
