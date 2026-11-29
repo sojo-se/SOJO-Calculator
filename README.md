@@ -53,22 +53,110 @@ such as `5 + 6` in `5 + 6 − 2` are not duplicated there.
 
 ## BigDecimal dependency
 
-`composeApp/build.gradle.kts` uses the requested coordinates:
+The calculator depends on the sibling
+[`kmp-bigdecimal`](https://github.com/sojo-se/kmp-bigdecimal) library. That
+library is **not published to Maven Central**; it is built on demand by
+[JitPack](https://jitpack.io) from the Git tags in its GitHub repository.
 
-```kotlin
-commonMain.dependencies {
-    implementation("io.github.sojo-se:kmp-bigdecimal:0.2.0")
-}
+Two things are required for a fresh clone to resolve it:
+
+1. `settings.gradle.kts` declares the JitPack repository:
+
+   ```kotlin
+   dependencyResolutionManagement {
+       repositories {
+           mavenLocal()
+           maven("https://jitpack.io")
+           google { /* ... */ }
+           mavenCentral()
+       }
+   }
+   ```
+
+2. `gradle/libs.versions.toml` uses the **nested** JitPack coordinate:
+
+   ```toml
+   kmp-bigdecimal = "0.2.0"
+   kmp-bigdecimal = { module = "com.github.sojo-se.kmp-bigdecimal:kmp-bigdecimal", version.ref = "kmp-bigdecimal" }
+   ```
+
+   Do not use `com.github.sojo-se:kmp-bigdecimal`. That top-level JitPack
+   artifact has no Gradle Module Metadata, so Gradle falls back to its POM and
+   tries to put the Android, JVM, JS, Wasm and iOS artifacts on every target's
+   classpath. The build then fails with `No matching variant` errors. The
+   nested `com.github.sojo-se.kmp-bigdecimal:kmp-bigdecimal` artifact is the
+   Kotlin Multiplatform root module and carries the metadata needed to pick the
+   correct variant per target.
+
+Then build normally:
+
+```bash
+./gradlew :composeApp:run
 ```
 
-`settings.gradle.kts` includes `mavenLocal()` so the current `0.2.0` publication
-in `~/.m2/repository` is resolved. If it is missing on another machine, publish
-it from the sibling project first:
+The first build may take a few minutes while JitPack compiles the library. Later
+builds use the Gradle cache.
+
+### Updating to a new library version
+
+1. Tag and push the release in `kmp-bigdecimal`:
+
+   ```bash
+   git tag 0.3.0
+   git push origin 0.3.0
+   ```
+
+2. Wait until <https://jitpack.io/#sojo-se/kmp-bigdecimal/0.3.0> reports a green
+   build. JitPack builds a tag the first time it is requested.
+
+3. Update `kmp-bigdecimal` in `gradle/libs.versions.toml` and refresh:
+
+   ```bash
+   ./gradlew --refresh-dependencies :composeApp:compileKotlinDesktop
+   ```
+
+### Troubleshooting
+
+**`Could not find io.github.sojo-se:kmp-bigdecimal:0.2.0`** — the project is
+still using the old Maven Local coordinates. Apply the two changes above. If
+your Gradle cache still holds the failed lookup:
+
+```bash
+rm -rf ~/.gradle/caches/modules-2/files-2.1/com.github.sojo-se.kmp-bigdecimal
+rm -rf ~/.gradle/caches/modules-2/files-2.1/io.github.sojo-se
+./gradlew --refresh-dependencies :composeApp:compileKotlinDesktop
+```
+
+**`No matching variant of com.github.sojo-se.kmp-bigdecimal:...`** — you are
+using the top-level `com.github.sojo-se:kmp-bigdecimal` coordinate. Switch to
+the nested coordinate shown above.
+
+**JitPack build fails or is still building** — open
+<https://jitpack.io/#sojo-se/kmp-bigdecimal> and check the build log. JitPack can
+only build public repositories, or private ones after you authorize JitPack in
+your GitHub account. Once the build is green, re-run Gradle.
+
+**`./gradlew: Permission denied`** — older clones of this repository stored
+`gradlew` without its executable bit. Run `chmod +x gradlew`, or invoke it as
+`bash ./gradlew`.
+
+### Working on the library locally
+
+If you need to test unpublished changes from `kmp-bigdecimal`, publish it to
+Maven Local and temporarily switch the version catalog back to the local
+coordinates:
 
 ```bash
 cd ../kmp-bigdecimal
 ./gradlew publishToMavenLocal
 ```
+
+```toml
+kmp-bigdecimal = { module = "io.github.sojo-se:kmp-bigdecimal", version.ref = "kmp-bigdecimal" }
+```
+
+`mavenLocal()` is already listed first in `settings.gradle.kts`. Remember to
+restore the JitPack coordinate before committing so other clones keep working.
 
 ## Run
 

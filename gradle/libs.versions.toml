@@ -10,7 +10,7 @@ kmp-bigdecimal = "0.2.0"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }
-kmp-bigdecimal = { module = "io.github.sojo-se:kmp-bigdecimal", version.ref = "kmp-bigdecimal" }
+kmp-bigdecimal = { module = "com.github.sojo-se.kmp-bigdecimal:kmp-bigdecimal", version.ref = "kmp-bigdecimal" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
