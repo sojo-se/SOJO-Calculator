@@ -51,7 +51,7 @@ fun CalculatorApp(modifier: Modifier = Modifier) {
     val onToggleFeedback: () -> Unit = {
         feedbackEnabled = !feedbackEnabled
         runCatching { settingsStore.setKeyFeedbackEnabled(feedbackEnabled) }
-        if (feedbackEnabled) keyFeedback.perform()
+        keyFeedback.perform()
     }
 
     Surface(
@@ -82,6 +82,7 @@ fun CalculatorApp(modifier: Modifier = Modifier) {
                             showHistory = false
                         }
                     },
+                    onFeedback = onFeedback,
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {

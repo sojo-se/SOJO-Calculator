@@ -109,6 +109,7 @@ internal fun CalculatorView(
                 DisplayPanel(
                     state = state,
                     onOpenHistory = onOpenHistory,
+                    onFeedback = onFeedback,
                     feedbackEnabled = feedbackEnabled,
                     showFeedbackToggle = showFeedbackToggle,
                     onToggleFeedback = onToggleFeedback,
@@ -133,6 +134,7 @@ internal fun CalculatorView(
                 DisplayPanel(
                     state = state,
                     onOpenHistory = onOpenHistory,
+                    onFeedback = onFeedback,
                     feedbackEnabled = feedbackEnabled,
                     showFeedbackToggle = showFeedbackToggle,
                     onToggleFeedback = onToggleFeedback,
@@ -159,6 +161,7 @@ internal fun CalculatorView(
 private fun DisplayPanel(
     state: CalculatorState,
     onOpenHistory: () -> Unit,
+    onFeedback: () -> Unit,
     feedbackEnabled: Boolean,
     showFeedbackToggle: Boolean,
     onToggleFeedback: () -> Unit,
@@ -174,7 +177,7 @@ private fun DisplayPanel(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(onOpenHistory) {
+                .pointerInput(Unit) {
                     var dragDistance = 0f
                     detectVerticalDragGestures(
                         onDragStart = { dragDistance = 0f },
@@ -184,6 +187,7 @@ private fun DisplayPanel(
                         },
                         onDragEnd = {
                             if (abs(dragDistance) >= 40.dp.toPx()) {
+                                onFeedback()
                                 onOpenHistory()
                             }
                         },
@@ -211,7 +215,10 @@ private fun DisplayPanel(
                     .clickable(
                         role = Role.Button,
                         onClickLabel = "Öppna historik",
-                        onClick = onOpenHistory,
+                        onClick = {
+                            onFeedback()
+                            onOpenHistory()
+                        },
                     ),
                 contentAlignment = Alignment.Center,
             ) {
@@ -478,6 +485,7 @@ internal fun HistoryView(
     onClear: () -> Unit,
     onDelete: (Long) -> Unit,
     onSelect: (HistoryEntry) -> Unit,
+    onFeedback: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalCalculatorPalette.current
@@ -491,7 +499,7 @@ internal fun HistoryView(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .pointerInput(onBack) {
+                    .pointerInput(Unit) {
                         var dragDistance = 0f
                         detectVerticalDragGestures(
                             onDragStart = { dragDistance = 0f },
@@ -501,6 +509,7 @@ internal fun HistoryView(
                             },
                             onDragEnd = {
                                 if (abs(dragDistance) >= 40.dp.toPx()) {
+                                    onFeedback()
                                     onBack()
                                 }
                             },
@@ -520,7 +529,10 @@ internal fun HistoryView(
                             .clickable(
                                 role = Role.Button,
                                 onClickLabel = "Stäng historik",
-                                onClick = onBack,
+                                onClick = {
+                                    onFeedback()
+                                    onBack()
+                                },
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -543,7 +555,10 @@ internal fun HistoryView(
                         modifier = Modifier
                             .size(44.dp)
                             .clip(CircleShape)
-                            .clickable(onClick = onClear),
+                            .clickable {
+                                onFeedback()
+                                onClear()
+                            },
                         contentAlignment = Alignment.Center,
                     ) {
                         TrashIcon(
@@ -590,7 +605,17 @@ internal fun HistoryView(
                         .weight(1f),
                 ) {
                     items(state.history, key = { it.id }) { entry ->
-                        HistoryRow(entry = entry, onDelete = onDelete, onSelect = onSelect)
+                        HistoryRow(
+                            entry = entry,
+                            onDelete = { id ->
+                                onFeedback()
+                                onDelete(id)
+                            },
+                            onSelect = { selected ->
+                                onFeedback()
+                                onSelect(selected)
+                            },
+                        )
                         HorizontalDivider(color = palette.divider)
                     }
                 }

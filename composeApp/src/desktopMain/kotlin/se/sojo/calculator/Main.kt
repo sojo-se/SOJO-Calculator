@@ -38,9 +38,19 @@ fun main() = application {
         height = 820.dp,
         position = WindowPosition(Alignment.Center),
     )
+    val settingsStore = rememberSettingsStore()
+    val keyFeedback = rememberKeyFeedback()
+    val closeApplication = {
+        val feedbackEnabled = runCatching {
+            settingsStore.isKeyFeedbackEnabled()
+        }.getOrDefault(true)
+
+        if (feedbackEnabled) keyFeedback.perform()
+        exitApplication()
+    }
 
     Window(
-        onCloseRequest = ::exitApplication,
+        onCloseRequest = closeApplication,
         title = "SOJO Calculator",
         state = windowState,
         undecorated = true,
@@ -64,7 +74,7 @@ fun main() = application {
             ) {
                 Column(Modifier.fillMaxSize()) {
                     WindowDraggableArea {
-                        DesktopTitleBar(onClose = ::exitApplication)
+                        DesktopTitleBar(onClose = closeApplication)
                     }
                     CalculatorApp(Modifier.weight(1f))
                 }
