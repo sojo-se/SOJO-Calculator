@@ -64,6 +64,12 @@ private enum class MemoryKey {
     SUBTRACT,
 }
 
+/**
+ * Shared calculator layout.
+ *
+ * Landscape uses a 50/50 row with the display on the left; portrait uses a
+ * column. Every keypad click calls [onFeedback] before changing engine state.
+ */
 @Composable
 internal fun CalculatorView(
     engine: CalculatorEngine,
@@ -157,6 +163,13 @@ internal fun CalculatorView(
     }
 }
 
+/**
+ * Main display and gesture surface.
+ *
+ * A vertical swipe anywhere on the panel opens history. The top-right icon
+ * toggles interaction feedback and the centre arrow remains a large, explicit
+ * tap target for the same action.
+ */
 @Composable
 private fun DisplayPanel(
     state: CalculatorState,
@@ -177,6 +190,8 @@ private fun DisplayPanel(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                // Taps still reach the arrow and feedback toggle; only a
+                // deliberate vertical drag is consumed to open history.
                 .pointerInput(Unit) {
                     var dragDistance = 0f
                     detectVerticalDragGestures(
@@ -229,6 +244,8 @@ private fun DisplayPanel(
                 )
             }
 
+            // Feedback preference toggle. The icon is a vibrating phone and
+            // shows a slash while feedback is disabled.
             if (showFeedbackToggle) {
                 Box(
                     modifier = Modifier
@@ -311,6 +328,10 @@ private fun DisplayPanel(
     }
 }
 
+/**
+ * Five-column keypad. Rows are weighted so the scientific and memory rows stay
+ * compact while the number rows remain easy to hit in portrait and landscape.
+ */
 @Composable
 private fun Keypad(
     decimalSeparator: Char,
@@ -478,6 +499,11 @@ private enum class KeyStyle {
     Equals,
 }
 
+/**
+ * History screen. The header is swipeable so the list below can keep its
+ * normal vertical scrolling behaviour. Selecting a row is handled by the
+ * clickable content column; the trash button remains an independent action.
+ */
 @Composable
 internal fun HistoryView(
     state: CalculatorState,
@@ -499,6 +525,7 @@ internal fun HistoryView(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // Only the header is gesture-enabled, not the scrolling list.
                     .pointerInput(Unit) {
                         var dragDistance = 0f
                         detectVerticalDragGestures(
@@ -624,6 +651,10 @@ internal fun HistoryView(
     }
 }
 
+/**
+ * One history row. The delete button sits outside the clickable content column
+ * so deleting and recalling can never trigger each other.
+ */
 @Composable
 private fun HistoryRow(
     entry: HistoryEntry,

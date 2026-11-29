@@ -9,6 +9,22 @@ The desktop app is a single undecorated window with an integrated title bar and
 one close button. The shared calculator surface is also used unchanged by
 Android, iOS and the web targets.
 
+## Screenshots
+
+| Light | Dark | History |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/calculator-light.png" width="240" alt="Calculator in light mode"> | <img src="docs/screenshots/calculator-dark.png" width="240" alt="Calculator in dark mode"> | <img src="docs/screenshots/history-light.png" width="240" alt="History list"> |
+
+## Documentation
+
+- [Architecture and platform notes](docs/ARCHITECTURE.md)
+- [Flowchart](docs/diagrams/flowchart.drawio)
+- [Sequence diagram](docs/diagrams/sequence.drawio)
+- [UML class diagram](docs/diagrams/class-diagram.drawio)
+
+The `.drawio` files open in [diagrams.net](https://app.diagrams.net), the
+draw.io desktop app or the draw.io VS Code extension.
+
 ## Screens and functions
 
 - Large auto-sized display with a history arrow and memory indicator.
@@ -242,6 +258,10 @@ SOJOCalculator/
 │       ├── desktopMain/
 │       ├── jsMain/
 │       └── wasmJsMain/
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── diagrams/
+│   └── screenshots/
 ├── icons/
 ├── iosApp/
 └── gradle/libs.versions.toml

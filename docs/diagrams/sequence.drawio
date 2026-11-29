@@ -1,0 +1,97 @@
+<mxfile host="app.diagrams.net" modified="2026-11-29T00:00:00.000Z" agent="OpenCode" version="24.7.17" type="device">
+  <diagram id="sequence" name="Calculation and history">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="user" value="User" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="Calculator UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feedback" value="Feedback" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="engine" value="CalculatorEngine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="historyStore" value="HistoryStore" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="40" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="Platform storage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="40" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lifeUser" style="dashed=1;endArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="150" y="90" as="sourcePoint" /><mxPoint x="150" y="920" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="lifeUi" style="dashed=1;endArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="90" as="sourcePoint" /><mxPoint x="370" y="920" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="lifeFeedback" style="dashed=1;endArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="600" y="90" as="sourcePoint" /><mxPoint x="600" y="920" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="lifeEngine" style="dashed=1;endArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="860" y="90" as="sourcePoint" /><mxPoint x="860" y="920" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="lifeHistory" style="dashed=1;endArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1110" y="90" as="sourcePoint" /><mxPoint x="1110" y="920" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="lifeStorage" style="dashed=1;endArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1350" y="90" as="sourcePoint" /><mxPoint x="1350" y="920" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg1" value="tap calculator key" style="html=1;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="150" y="150" as="sourcePoint" /><mxPoint x="370" y="150" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="msg2" value="perform() if feedback is enabled" style="html=1;endArrow=open;dashed=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="200" as="sourcePoint" /><mxPoint x="600" y="200" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="msg3" value="input digit / operator / unary / equals" style="html=1;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="250" as="sourcePoint" /><mxPoint x="860" y="250" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="noteEngine" value="Update entry and chainParts.&#10;Compute intermediate result when needed." style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="680" y="280" width="260" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="msg4" value="publish CalculatorState" style="html=1;endArrow=open;dashed=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="860" y="370" as="sourcePoint" /><mxPoint x="370" y="370" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="msg5" value="render display" style="html=1;endArrow=open;dashed=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="420" as="sourcePoint" /><mxPoint x="150" y="420" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="altBox" value="alt  history entry completed" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="460" width="730" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="msg6" value="save(history)" style="html=1;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="860" y="510" as="sourcePoint" /><mxPoint x="1110" y="510" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="msg7" value="write history" style="html=1;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1110" y="570" as="sourcePoint" /><mxPoint x="1350" y="570" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg8" value="tap history entry" style="html=1;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="150" y="660" as="sourcePoint" /><mxPoint x="370" y="660" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="msg9" value="perform()" style="html=1;endArrow=open;dashed=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="710" as="sourcePoint" /><mxPoint x="600" y="710" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="msg10" value="loadHistoryEntry(entry)" style="html=1;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="760" as="sourcePoint" /><mxPoint x="860" y="760" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="msg11" value="state with recalled result" style="html=1;endArrow=open;dashed=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="860" y="810" as="sourcePoint" /><mxPoint x="370" y="810" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="msg12" value="close history and show result" style="html=1;endArrow=open;dashed=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="860" as="sourcePoint" /><mxPoint x="150" y="860" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="noteHistory" value="Unary operations, π/rnd and % are saved immediately.&#10;Binary chains are saved once when = is pressed." style="shape=note;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="640" width="360" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

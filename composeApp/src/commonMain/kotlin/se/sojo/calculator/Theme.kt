@@ -9,6 +9,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
+/**
+ * Calculator-specific semantic colors.
+ *
+ * Memory, function, number and operator keys deliberately have separate
+ * backgrounds; `DEL` and `CE/C` always share the red clear-key color.
+ */
 internal data class CalculatorPalette(
     val displayBackground: Color,
     val displayContent: Color,
@@ -95,6 +101,11 @@ private val DarkScheme = darkColorScheme(
 
 internal val LocalCalculatorPalette = staticCompositionLocalOf { LightPalette }
 
+/**
+ * Applies the Material3 scheme and exposes [LocalCalculatorPalette] to the
+ * calculator components. Light mode mirrors the original SOJO design; dark
+ * mode keeps the same grouping with lower-luminance surfaces.
+ */
 @Composable
 fun CalculatorTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

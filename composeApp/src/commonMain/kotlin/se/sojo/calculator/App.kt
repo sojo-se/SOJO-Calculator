@@ -25,7 +25,10 @@ fun App() {
 }
 
 /**
- * The shared calculator surface. The desktop app wraps this in a custom
+ * The shared calculator surface.
+ *
+ * This composable owns the long-lived engine, the persisted history store and
+ * the feedback preference. The desktop app wraps the same surface in a custom
  * undecorated window with its own close button.
  */
 @Composable

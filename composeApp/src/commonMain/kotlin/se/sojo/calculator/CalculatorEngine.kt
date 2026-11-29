@@ -44,9 +44,20 @@ data class CalculatorState(
 )
 
 /**
- * Immediate-execution calculator model. All arithmetic is delegated to the
- * multiplatform `kmp-bigdecimal` library, so the same results are produced on
- * Android, iOS, JVM, JavaScript and WebAssembly.
+ * Immediate-execution calculator model.
+ *
+ * Binary operators are evaluated as they are entered, but the original
+ * expression is kept in [chainParts] so a completed chain can be written to
+ * history as one line when `=` is pressed. Unary operations and constants are
+ * written immediately. Arithmetic is delegated to the multiplatform
+ * `kmp-bigdecimal` library, so Android, iOS, JVM, JavaScript and WebAssembly
+ * produce identical results.
+ *
+ * Values keep full DECIMAL128 precision internally. [publish] rounds only the
+ * displayed value, and [addHistory] stores the same rounded representation.
+ *
+ * [historyStore] is optional: tests can use the in-memory default, while the
+ * app passes a platform-backed store.
  */
 class CalculatorEngine(
     private val region: RegionalSettings = RegionalSettings(),
@@ -60,6 +71,7 @@ class CalculatorEngine(
     var state: CalculatorState = CalculatorState(history = loadedHistory)
         private set
 
+    /** Canonical dot-decimal representation of the current entry. */
     private var entry: String = "0"
     private var replaceOnNextDigit: Boolean = true
     private var hasOperand: Boolean = true
@@ -68,13 +80,25 @@ class CalculatorEngine(
     private var lastOperator: Operator? = null
     private var lastOperand: BigDecimal? = null
     private var memory: BigDecimal? = null
+
+    /** Display label such as `√(25)` or `π` for the current right operand. */
     private var operandExpression: String? = null
+
     private var unaryExpression: String? = null
     private var expressionText: String = ""
     private var error: String? = null
+
+    /** When true, [publish] rounds [entry] to [DISPLAY_CONTEXT] for display. */
     private var roundDisplay: Boolean = false
 
+    /** Newest first. Every mutation is written through [historyStore]. */
     private val history = loadedHistory.toMutableList()
+
+    /**
+     * Tokens for the current binary expression, e.g.
+     * `["5", "+", "6", "+", "9", "-"]`. It is used only for history so the
+     * on-screen display can keep showing the immediate intermediate result.
+     */
     private val chainParts = mutableListOf<String>()
     private var nextHistoryId: Long = (loadedHistory.maxOfOrNull { it.id } ?: 0L) + 1L
 
@@ -160,6 +184,11 @@ class CalculatorEngine(
         publish()
     }
 
+    /**
+     * Starts or advances a binary chain. Intermediate arithmetic is computed
+     * immediately, but nothing is written to history until `=` or `%` closes
+     * the expression.
+     */
     fun setOperator(operator: Operator) {
         if (error != null) return
 
@@ -203,6 +232,11 @@ class CalculatorEngine(
         publish()
     }
 
+    /**
+     * Completes the pending operation. The full binary chain is persisted as a
+     * single history entry, then the result becomes the current operand for a
+     * possible new calculation.
+     */
     fun equals() {
         if (error != null) return
         roundDisplay = true
@@ -282,6 +316,10 @@ class CalculatorEngine(
         publish()
     }
 
+    /**
+     * Applies a unary operation. Unary results are persisted immediately,
+     * independently of a pending binary operator.
+     */
     fun applyUnary(operation: UnaryOperation) {
         if (error != null) return
 
@@ -469,7 +507,9 @@ class CalculatorEngine(
 
     /**
      * Loads the result of a history entry into the display so the user can
-     * continue calculating from it.
+     * continue calculating from it. The entry remains in history.
+     *
+     * @return false when the stored result cannot be parsed.
      */
     fun loadHistoryEntry(historyEntry: HistoryEntry): Boolean {
         val value = historyEntryValue(historyEntry) ?: return false
@@ -493,6 +533,7 @@ class CalculatorEngine(
         return true
     }
 
+    /** Inserts `π` or `rnd` and records the value immediately. */
     private fun inputConstant(value: BigDecimal, label: String) {
         if (error != null) resetAll()
 
@@ -518,6 +559,11 @@ class CalculatorEngine(
         publish()
     }
 
+    /**
+     * Percent is context-aware: for `+`/`-` the percentage is calculated from
+     * the accumulated value; for other operators the operand is divided by
+     * 100. The completed expression is persisted immediately.
+     */
     private fun evaluatePercent() {
         val operator = pendingOperator ?: return
         val left = accumulator ?: BigDecimal.ZERO
@@ -651,6 +697,10 @@ class CalculatorEngine(
         }
     }
 
+    /**
+     * Adds a history entry in display order and persists it immediately.
+     * The rounded value is stored both for display and for locale-safe recall.
+     */
     private fun addHistory(expression: String, result: BigDecimal) {
         val rounded = result.round(DISPLAY_CONTEXT)
         history.add(
@@ -668,13 +718,20 @@ class CalculatorEngine(
         persistHistory()
     }
 
+    /** Persistence is best-effort and must never break a calculation. */
     private fun persistHistory() {
         runCatching { historyStore?.save(history.toList()) }
     }
 
+    /** Label used for the current operand when building a history expression. */
     private fun historyOperandText(): String =
         operandExpression ?: format(parseEntry())
 
+    /**
+     * Prefers the canonical [HistoryEntry.rawResult] so recall is independent
+     * of the locale that formatted the visible result. Older persisted entries
+     * have no raw value; those are parsed from the localized display string.
+     */
     private fun historyEntryValue(entry: HistoryEntry): BigDecimal? {
         entry.rawResult?.let { raw ->
             return runCatching { BigDecimal.parse(raw) }.getOrNull()

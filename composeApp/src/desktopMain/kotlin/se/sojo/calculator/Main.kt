@@ -32,6 +32,13 @@ import androidx.compose.ui.window.rememberWindowState
 import java.awt.Dimension
 import javax.imageio.ImageIO
 
+/**
+ * Desktop entry point.
+ *
+ * The app uses a single undecorated, resizable window. Compose Desktop's
+ * [WindowDraggableArea] handles native-feeling window dragging through AWT
+ * mouse-motion events.
+ */
 fun main() = application {
     val windowState = rememberWindowState(
         width = 410.dp,
@@ -40,6 +47,8 @@ fun main() = application {
     )
     val settingsStore = rememberSettingsStore()
     val keyFeedback = rememberKeyFeedback()
+    // Read the preference at click time so toggling feedback takes effect
+    // immediately, including for the window close button.
     val closeApplication = {
         val feedbackEnabled = runCatching {
             settingsStore.isKeyFeedbackEnabled()
@@ -83,6 +92,7 @@ fun main() = application {
     }
 }
 
+/** Integrated desktop title bar with the app name and a single close button. */
 @Composable
 private fun DesktopTitleBar(onClose: () -> Unit) {
     Row(

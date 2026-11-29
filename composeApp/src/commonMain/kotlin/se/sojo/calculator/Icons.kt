@@ -89,6 +89,10 @@ internal fun TrashIcon(
     }
 }
 
+/**
+ * Small vibration/feedback glyph. A diagonal slash is drawn when feedback is
+ * disabled, keeping the toggle readable without relying on platform emoji.
+ */
 @Composable
 internal fun FeedbackIcon(
     enabled: Boolean,
