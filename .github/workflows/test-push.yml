@@ -1,0 +1,10 @@
+name: Test push trigger
+
+on:
+  push:
+
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "push trigger works"
