@@ -16,7 +16,8 @@ Android, iOS and the web targets.
 - Click a history entry to close the history, load its result into the display,
   and continue calculating from there.
 - Toggleable feedback for all buttons and interactions: haptics on Android/iOS,
-  a short click on desktop and vibration on supported web devices.
+  a short click on desktop and vibration on supported web devices. Android uses
+  direct vibration and falls back to a short tone on devices without a vibrator.
 - Swipe the display to open history and swipe the history header to close it.
   The history arrow also has a larger touch target.
 - Memory: `MC`, `MR`, `MS`, `M+`, `M−`.
