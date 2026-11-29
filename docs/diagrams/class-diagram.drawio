@@ -1,109 +1,221 @@
-<mxfile host="app.diagrams.net" modified="2026-11-29T00:00:00.000Z" agent="OpenCode" version="24.7.17" type="device">
+﻿<mxfile host="app.diagrams.net" modified="2026-11-29T00:00:00.000Z" agent="OpenCode" version="24.7.17" type="device">
   <diagram id="class-diagram" name="UML class diagram">
-    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1250" math="0" shadow="0">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1150" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <mxCell id="app" value="&lt;b&gt;CalculatorApp&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ historyStore: HistoryStore&lt;br&gt;+ settingsStore: SettingsStore&lt;br&gt;+ keyFeedback: KeyFeedback&lt;br&gt;+ feedbackEnabled: Boolean&lt;br&gt;+ calculatorState: CalculatorState&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="40" width="300" height="140" as="geometry" />
+          <mxGeometry x="40" y="60" width="300" height="140" as="geometry" />
         </mxCell>
         <mxCell id="view" value="&lt;b&gt;CalculatorView&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ landscape: Boolean&lt;br&gt;+ onKey(CalculatorKey)&lt;br&gt;+ onFeedback()&lt;br&gt;+ onOpenHistory()&lt;br&gt;+ feedbackEnabled: Boolean&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="220" width="300" height="150" as="geometry" />
+          <mxGeometry x="40" y="240" width="300" height="150" as="geometry" />
         </mxCell>
         <mxCell id="historyView" value="&lt;b&gt;HistoryView&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ history: List&lt;HistoryEntry&gt;&lt;br&gt;+ onSelect(HistoryEntry)&lt;br&gt;+ onDelete(Long)&lt;br&gt;+ onClear()&lt;br&gt;+ onBack()&lt;br&gt;+ onFeedback()&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="410" width="300" height="170" as="geometry" />
+          <mxGeometry x="40" y="430" width="300" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="History is persisted on every add/delete/clear.&#10;The setting store persists feedback across launches." style="shape=note;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="300" height="110" as="geometry" />
         </mxCell>
 
         <mxCell id="engine" value="&lt;b&gt;CalculatorEngine&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;- region: RegionalSettings&lt;br&gt;- mathContext: MathContext&lt;br&gt;- historyStore: HistoryStore?&lt;br&gt;- entry: String&lt;br&gt;- chainParts: MutableList&lt;String&gt;&lt;br&gt;- history: MutableList&lt;HistoryEntry&gt;&lt;br&gt;- memory: BigDecimal?&lt;br&gt;+ state: CalculatorState&lt;br&gt;+ inputDigit(Char)&lt;br&gt;+ inputDecimalSeparator()&lt;br&gt;+ toggleSign()&lt;br&gt;+ setOperator(Operator)&lt;br&gt;+ equals()&lt;br&gt;+ applyUnary(UnaryOperation)&lt;br&gt;+ inputPi() / inputRandom()&lt;br&gt;+ backspace() / clearEntryOrAll()&lt;br&gt;+ memoryClear/Recall/Store/Add/Subtract()&lt;br&gt;+ loadHistoryEntry(HistoryEntry): Boolean&lt;br&gt;+ deleteHistory(Long) / clearHistory()&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="420" y="40" width="380" height="350" as="geometry" />
-        </mxCell>
-        <mxCell id="state" value="&lt;b&gt;CalculatorState&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ display: String&lt;br&gt;+ expression: String&lt;br&gt;+ isError: Boolean&lt;br&gt;+ memoryActive: Boolean&lt;br&gt;+ history: List&lt;HistoryEntry&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="420" y="430" width="300" height="140" as="geometry" />
-        </mxCell>
-        <mxCell id="entry" value="&lt;b&gt;HistoryEntry&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ id: Long&lt;br&gt;+ expression: String&lt;br&gt;+ result: String&lt;br&gt;+ rawResult: String?&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="420" y="610" width="300" height="120" as="geometry" />
+          <mxGeometry x="420" y="60" width="380" height="350" as="geometry" />
         </mxCell>
         <mxCell id="operator" value="&lt;b&gt;Operator&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;ADD&lt;br&gt;SUBTRACT&lt;br&gt;MULTIPLY&lt;br&gt;DIVIDE&lt;br&gt;POWER&lt;br&gt;MOD&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="420" y="770" width="180" height="150" as="geometry" />
+          <mxGeometry x="420" y="430" width="180" height="150" as="geometry" />
         </mxCell>
         <mxCell id="unary" value="&lt;b&gt;UnaryOperation&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;RECIPROCAL&lt;br&gt;SQUARE&lt;br&gt;CUBE&lt;br&gt;SQUARE_ROOT&lt;br&gt;CUBE_ROOT&lt;br&gt;PERCENT&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="630" y="770" width="180" height="150" as="geometry" />
+          <mxGeometry x="630" y="430" width="180" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="state" value="&lt;b&gt;CalculatorState&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ display: String&lt;br&gt;+ expression: String&lt;br&gt;+ isError: Boolean&lt;br&gt;+ memoryActive: Boolean&lt;br&gt;+ history: List&lt;HistoryEntry&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="620" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" value="&lt;b&gt;HistoryEntry&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ id: Long&lt;br&gt;+ expression: String&lt;br&gt;+ result: String&lt;br&gt;+ rawResult: String?&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="800" width="300" height="120" as="geometry" />
         </mxCell>
         <mxCell id="regional" value="&lt;b&gt;RegionalSettings&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ decimalSeparator: Char&lt;br&gt;+ groupingSeparator: Char&lt;br&gt;+ groupingSize: Int&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="430" y="960" width="260" height="115" as="geometry" />
+          <mxGeometry x="40" y="790" width="300" height="110" as="geometry" />
         </mxCell>
         <mxCell id="bigdecimal" value="&lt;b&gt;BigDecimal&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;(kmp-bigdecimal 0.2.0)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="740" y="965" width="220" height="70" as="geometry" />
+          <mxGeometry x="40" y="950" width="300" height="70" as="geometry" />
         </mxCell>
 
         <mxCell id="historyStore" value="&lt;b&gt;&amp;lt;interface&amp;gt; HistoryStore&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ load(): List&lt;HistoryEntry&gt;&lt;br&gt;+ save(List&lt;HistoryEntry&gt;)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="980" y="40" width="260" height="110" as="geometry" />
+          <mxGeometry x="1000" y="60" width="280" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="settingsStore" value="&lt;b&gt;&amp;lt;interface&amp;gt; SettingsStore&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ isKeyFeedbackEnabled(): Boolean&lt;br&gt;+ setKeyFeedbackEnabled(Boolean)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="980" y="190" width="260" height="110" as="geometry" />
-        </mxCell>
-        <mxCell id="keyFeedback" value="&lt;b&gt;&amp;lt;interface&amp;gt; KeyFeedback&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ perform()&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="980" y="340" width="260" height="90" as="geometry" />
-        </mxCell>
-
         <mxCell id="androidHistory" value="AndroidHistoryStore&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;SharedPreferences&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="980" y="480" width="260" height="60" as="geometry" />
+          <mxGeometry x="1000" y="250" width="280" height="60" as="geometry" />
         </mxCell>
         <mxCell id="desktopHistory" value="DesktopHistoryStore&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;~/.sojo-calculator/history.txt&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="980" y="560" width="260" height="60" as="geometry" />
+          <mxGeometry x="1000" y="330" width="280" height="60" as="geometry" />
         </mxCell>
         <mxCell id="iosHistory" value="IosHistoryStore&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;NSUserDefaults&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="980" y="640" width="260" height="60" as="geometry" />
+          <mxGeometry x="1000" y="410" width="280" height="60" as="geometry" />
         </mxCell>
         <mxCell id="browserHistory" value="BrowserHistoryStore&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;localStorage (JS + WasmJS)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="980" y="720" width="260" height="60" as="geometry" />
+          <mxGeometry x="1000" y="490" width="280" height="60" as="geometry" />
         </mxCell>
 
+        <mxCell id="settingsStore" value="&lt;b&gt;&amp;lt;interface&amp;gt; SettingsStore&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ isKeyFeedbackEnabled(): Boolean&lt;br&gt;+ setKeyFeedbackEnabled(Boolean)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="60" width="280" height="120" as="geometry" />
+        </mxCell>
         <mxCell id="androidSettings" value="AndroidSettingsStore" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="480" width="260" height="50" as="geometry" />
+          <mxGeometry x="1340" y="250" width="280" height="50" as="geometry" />
         </mxCell>
         <mxCell id="desktopSettings" value="DesktopSettingsStore" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="550" width="260" height="50" as="geometry" />
+          <mxGeometry x="1340" y="320" width="280" height="50" as="geometry" />
         </mxCell>
         <mxCell id="iosSettings" value="IosSettingsStore" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="620" width="260" height="50" as="geometry" />
+          <mxGeometry x="1340" y="390" width="280" height="50" as="geometry" />
         </mxCell>
         <mxCell id="browserSettings" value="BrowserSettingsStore" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="690" width="260" height="50" as="geometry" />
+          <mxGeometry x="1340" y="460" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="keyFeedback" value="&lt;b&gt;&amp;lt;interface&amp;gt; KeyFeedback&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #999;margin:4px 0;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;+ perform()&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="640" width="280" height="100" as="geometry" />
         </mxCell>
         <mxCell id="feedbackActuals" value="Android / iOS / desktop / web&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;platform KeyFeedback implementations&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="350" width="260" height="70" as="geometry" />
+          <mxGeometry x="1000" y="790" width="280" height="70" as="geometry" />
         </mxCell>
 
-        <mxCell id="r1" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app" target="engine"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r2" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app" target="historyStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r3" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app" target="settingsStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r4" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app" target="keyFeedback"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r5" value="dispatches" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="view" target="engine"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r6" value="displays" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="historyView" target="entry"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r7" value="updates" style="endArrow=open;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="engine" target="state"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r8" value="creates" style="endArrow=open;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="engine" target="entry"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r9" value="persists" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="engine" target="historyStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r10" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="engine" target="operator"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r11" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="engine" target="unary"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r12" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="engine" target="regional"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r13" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="engine" target="bigdecimal"><mxGeometry relative="1" as="geometry" /></mxCell>
-
-        <mxCell id="r14" style="endArrow=block;dashed=1;endFill=0;html=1;" edge="1" parent="1" source="androidHistory" target="historyStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r15" style="endArrow=block;dashed=1;endFill=0;html=1;" edge="1" parent="1" source="desktopHistory" target="historyStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r16" style="endArrow=block;dashed=1;endFill=0;html=1;" edge="1" parent="1" source="iosHistory" target="historyStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r17" style="endArrow=block;dashed=1;endFill=0;html=1;" edge="1" parent="1" source="browserHistory" target="historyStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-
-        <mxCell id="r18" style="endArrow=block;dashed=1;endFill=0;html=1;" edge="1" parent="1" source="androidSettings" target="settingsStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r19" style="endArrow=block;dashed=1;endFill=0;html=1;" edge="1" parent="1" source="desktopSettings" target="settingsStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r20" style="endArrow=block;dashed=1;endFill=0;html=1;" edge="1" parent="1" source="iosSettings" target="settingsStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r21" style="endArrow=block;dashed=1;endFill=0;html=1;" edge="1" parent="1" source="browserSettings" target="settingsStore"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r22" style="endArrow=block;dashed=1;endFill=0;html=1;" edge="1" parent="1" source="feedbackActuals" target="keyFeedback"><mxGeometry relative="1" as="geometry" /></mxCell>
-
-        <mxCell id="note" value="History is persisted on every add/delete/clear.&#10;The setting store persists feedback across launches." style="shape=note;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="40" y="640" width="300" height="70" as="geometry" />
+        <mxCell id="r1" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.3;fontSize=11;" edge="1" parent="1" source="app" target="engine"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r2" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=0.3333;exitY=0;entryX=0.5;entryY=0;fontSize=11;" edge="1" parent="1" source="app" target="historyStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="30" />
+              <mxPoint x="1140" y="30" />
+            </Array>
+          </mxGeometry>
         </mxCell>
+        <mxCell id="r3" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=0.1667;exitY=0;entryX=0.5;entryY=0;fontSize=11;" edge="1" parent="1" source="app" target="settingsStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="90" y="20" />
+              <mxPoint x="1480" y="20" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.5;fontSize=11;" edge="1" parent="1" source="app" target="keyFeedback">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="40" />
+              <mxPoint x="980" y="40" />
+              <mxPoint x="980" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r5" value="dispatches" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.4;entryX=0;entryY=0.7;fontSize=11;" edge="1" parent="1" source="view" target="engine"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r6" value="displays" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=11;" edge="1" parent="1" source="historyView" target="entry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="515" />
+              <mxPoint x="360" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r7" value="updates" style="endArrow=open;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.63;entryX=1;entryY=0.5;fontSize=11;" edge="1" parent="1" source="engine" target="state">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="280" />
+              <mxPoint x="830" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r8" value="creates" style="endArrow=open;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.83;entryX=1;entryY=0.5;fontSize=11;" edge="1" parent="1" source="engine" target="entry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="350" />
+              <mxPoint x="850" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r9" value="persists" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.23;entryX=0;entryY=0.85;fontSize=11;" edge="1" parent="1" source="engine" target="historyStore"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r10" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;entryX=0.5;entryY=0;fontSize=11;" edge="1" parent="1" source="engine" target="operator"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r11" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;entryX=0.5;entryY=0;fontSize=11;" edge="1" parent="1" source="engine" target="unary"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r12" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.74;entryX=1;entryY=0.5;fontSize=11;" edge="1" parent="1" source="engine" target="regional">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="320" />
+              <mxPoint x="390" y="845" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r13" value="uses" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.54;entryX=1;entryY=0.5;fontSize=11;" edge="1" parent="1" source="engine" target="bigdecimal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="250" />
+              <mxPoint x="370" y="985" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="r14" style="endArrow=block;dashed=1;endFill=0;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.25;" edge="1" parent="1" source="androidHistory" target="historyStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="280" />
+              <mxPoint x="960" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r15" style="endArrow=block;dashed=1;endFill=0;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.25;" edge="1" parent="1" source="desktopHistory" target="historyStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="360" />
+              <mxPoint x="960" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r16" style="endArrow=block;dashed=1;endFill=0;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.25;" edge="1" parent="1" source="iosHistory" target="historyStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="440" />
+              <mxPoint x="960" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r17" style="endArrow=block;dashed=1;endFill=0;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.25;" edge="1" parent="1" source="browserHistory" target="historyStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="520" />
+              <mxPoint x="960" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="r18" style="endArrow=block;dashed=1;endFill=0;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.25;" edge="1" parent="1" source="androidSettings" target="settingsStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="275" />
+              <mxPoint x="1650" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r19" style="endArrow=block;dashed=1;endFill=0;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.25;" edge="1" parent="1" source="desktopSettings" target="settingsStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="345" />
+              <mxPoint x="1650" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r20" style="endArrow=block;dashed=1;endFill=0;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.25;" edge="1" parent="1" source="iosSettings" target="settingsStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="415" />
+              <mxPoint x="1650" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r21" style="endArrow=block;dashed=1;endFill=0;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.25;" edge="1" parent="1" source="browserSettings" target="settingsStore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="485" />
+              <mxPoint x="1650" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r22" style="endArrow=block;dashed=1;endFill=0;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="feedbackActuals" target="keyFeedback"><mxGeometry relative="1" as="geometry" /></mxCell>
       </root>
     </mxGraphModel>
   </diagram>

@@ -1,13 +1,15 @@
 # SOJO Calculator – architecture
 
-This document describes how the calculator is put together. The diagrams are
-editable draw.io files and can be opened in
-[diagrams.net](https://app.diagrams.net), the draw.io desktop app or the
-draw.io VS Code extension.
+This document describes how the calculator is put together. Each diagram exists
+as a PDF export for reading and as an editable draw.io file.
 
-- [Flowchart](diagrams/flowchart.drawio)
-- [Sequence diagram](diagrams/sequence.drawio)
-- [UML class diagram](diagrams/class-diagram.drawio)
+- Flowchart: [PDF](diagrams/flowchart.pdf) · [draw.io](diagrams/flowchart.drawio)
+- Sequence diagram: [PDF](diagrams/sequence.pdf) · [draw.io](diagrams/sequence.drawio)
+- UML class diagram: [PDF](diagrams/class-diagram.pdf) · [draw.io](diagrams/class-diagram.drawio)
+
+The `.drawio` files can be edited in
+[diagrams.net](https://app.diagrams.net), the draw.io desktop app or the draw.io
+VS Code extension.
 
 ## Overview
 

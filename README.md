@@ -28,12 +28,17 @@ Android, iOS and the web targets.
 ## Documentation
 
 - [Architecture and platform notes](docs/ARCHITECTURE.md)
-- [Flowchart](docs/diagrams/flowchart.drawio)
-- [Sequence diagram](docs/diagrams/sequence.drawio)
-- [UML class diagram](docs/diagrams/class-diagram.drawio)
 
-The `.drawio` files open in [diagrams.net](https://app.diagrams.net), the
-draw.io desktop app or the draw.io VS Code extension.
+| Diagram | Read | Edit | Open in the browser |
+| :--- | :--- | :--- | :--- |
+| Flowchart | [PDF](docs/diagrams/flowchart.pdf) | [.drawio](docs/diagrams/flowchart.drawio) | [diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsojo-se%2FSOJO-Calculator%2Fmaster%2Fdocs%2Fdiagrams%2Fflowchart.drawio) |
+| Sequence diagram | [PDF](docs/diagrams/sequence.pdf) | [.drawio](docs/diagrams/sequence.drawio) | [diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsojo-se%2FSOJO-Calculator%2Fmaster%2Fdocs%2Fdiagrams%2Fsequence.drawio) |
+| UML class diagram | [PDF](docs/diagrams/class-diagram.pdf) | [.drawio](docs/diagrams/class-diagram.drawio) | [diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsojo-se%2FSOJO-Calculator%2Fmaster%2Fdocs%2Fdiagrams%2Fclass-diagram.drawio) |
+
+The PDFs are static exports for reading. The `.drawio` files stay editable in
+[diagrams.net](https://app.diagrams.net), the draw.io desktop app and the draw.io
+VS Code extension; the diagrams.net links open the file directly from this
+repository.
 
 ## Screens and functions
 
