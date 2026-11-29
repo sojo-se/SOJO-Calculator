@@ -144,24 +144,24 @@ class CalculatorEngineTest {
     }
 
     @Test
-    fun chainedOperatorCreatesIntermediateHistory() {
+    fun chainedExpressionIsOneHistoryEntryAfterEquals() {
         val calculator = engine()
             .enter("5")
             .operator(Operator.ADD)
             .enter("6")
+            .operator(Operator.ADD)
+            .enter("9")
             .operator(Operator.SUBTRACT)
 
-        assertEquals(1, calculator.state.history.size)
-        assertEquals("5 + 6 =", calculator.state.history.first().expression)
-        assertEquals("11", calculator.state.history.first().result)
-        assertEquals("11", calculator.state.display)
+        assertTrue(calculator.state.history.isEmpty())
+        assertEquals("20", calculator.state.display)
 
-        calculator.enter("4").equalsNow()
-        assertEquals("7", calculator.state.display)
-        assertEquals(2, calculator.state.history.size)
-        assertEquals("11 − 4 =", calculator.state.history[0].expression)
-        assertEquals("7", calculator.state.history[0].result)
-        assertEquals("5 + 6 =", calculator.state.history[1].expression)
+        calculator.enter("3").equalsNow()
+
+        assertEquals("17", calculator.state.display)
+        assertEquals(1, calculator.state.history.size)
+        assertEquals("5 + 6 + 9 − 3 =", calculator.state.history.first().expression)
+        assertEquals("17", calculator.state.history.first().result)
     }
 
     @Test

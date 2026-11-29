@@ -73,6 +73,7 @@ class CalculatorEngine(
     private var roundDisplay: Boolean = false
 
     private val history = loadedHistory.toMutableList()
+    private val chainParts = mutableListOf<String>()
     private var nextHistoryId: Long = (loadedHistory.maxOfOrNull { it.id } ?: 0L) + 1L
 
     fun inputDigit(digit: Char) {
@@ -84,6 +85,7 @@ class CalculatorEngine(
                 accumulator = null
                 lastOperator = null
                 lastOperand = null
+                chainParts.clear()
             }
             entry = digit.toString()
             replaceOnNextDigit = false
@@ -112,6 +114,7 @@ class CalculatorEngine(
                 accumulator = null
                 lastOperator = null
                 lastOperand = null
+                chainParts.clear()
             }
             entry = "0."
             replaceOnNextDigit = false
@@ -160,23 +163,30 @@ class CalculatorEngine(
 
         val current = parseEntry()
         val activeOperator = pendingOperator
+        val currentText = if (hasOperand) historyOperandText() else null
 
         if (activeOperator != null) {
             if (hasOperand) {
-                val left = accumulator ?: BigDecimal.ZERO
-                val rightText = operandExpression ?: format(current)
-                val result = compute(left, activeOperator, current)
-                    ?: return publish()
+                chainParts += currentText ?: format(current)
+                chainParts += operator.symbol
 
-                addHistory(
-                    expression = "${format(left)} ${activeOperator.symbol} $rightText =",
-                    result = result,
-                )
+                val result = compute(accumulator ?: BigDecimal.ZERO, activeOperator, current)
+                    ?: return publish()
                 accumulator = result
                 entry = canonical(result)
                 roundDisplay = true
+            } else {
+                if (chainParts.isNotEmpty()) {
+                    chainParts[chainParts.lastIndex] = operator.symbol
+                } else {
+                    chainParts += format(accumulator ?: BigDecimal.ZERO)
+                    chainParts += operator.symbol
+                }
             }
         } else {
+            chainParts.clear()
+            chainParts += currentText ?: format(current)
+            chainParts += operator.symbol
             accumulator = current
         }
 
@@ -200,13 +210,17 @@ class CalculatorEngine(
             val left = accumulator ?: BigDecimal.ZERO
             val right = if (hasOperand) parseEntry() else left
             val rightText = if (hasOperand) {
-                operandExpression ?: format(right)
+                historyOperandText()
             } else {
                 format(left)
             }
 
             val result = compute(left, operator, right) ?: return publish()
-            val expression = "${format(left)} ${operator.symbol} $rightText ="
+            val expression = if (chainParts.isNotEmpty()) {
+                "${chainParts.joinToString(" ")} $rightText ="
+            } else {
+                "${format(left)} ${operator.symbol} $rightText ="
+            }
             addHistory(expression, result)
 
             entry = canonical(result)
@@ -219,6 +233,7 @@ class CalculatorEngine(
             hasOperand = true
             operandExpression = null
             unaryExpression = null
+            chainParts.clear()
             publish()
             return
         }
@@ -237,6 +252,7 @@ class CalculatorEngine(
             hasOperand = true
             operandExpression = null
             unaryExpression = null
+            chainParts.clear()
             publish()
             return
         }
@@ -252,6 +268,7 @@ class CalculatorEngine(
             hasOperand = true
             unaryExpression = null
             operandExpression = null
+            chainParts.clear()
             publish()
             return
         }
@@ -259,6 +276,7 @@ class CalculatorEngine(
         expressionText = "${format(parseEntry())} ="
         replaceOnNextDigit = true
         hasOperand = true
+        chainParts.clear()
         publish()
     }
 
@@ -478,7 +496,12 @@ class CalculatorEngine(
         val operand = parseEntry()
         val percentOperand = percentValue(operand)
         val result = compute(left, operator, percentOperand) ?: return publish()
-        val expression = "${format(left)} ${operator.symbol} ${format(operand)}% ="
+        val percentText = "${format(operand)}%"
+        val expression = if (chainParts.isNotEmpty()) {
+            "${chainParts.joinToString(" ")} $percentText ="
+        } else {
+            "${format(left)} ${operator.symbol} $percentText ="
+        }
         addHistory(expression, result)
 
         entry = canonical(result)
@@ -492,6 +515,7 @@ class CalculatorEngine(
         operandExpression = null
         unaryExpression = null
         roundDisplay = true
+        chainParts.clear()
         publish()
     }
 
@@ -561,6 +585,7 @@ class CalculatorEngine(
         replaceOnNextDigit = true
         hasOperand = true
         roundDisplay = false
+        chainParts.clear()
     }
 
     private fun resetAll() {
@@ -576,6 +601,7 @@ class CalculatorEngine(
         expressionText = ""
         error = null
         roundDisplay = false
+        chainParts.clear()
     }
 
     private fun updateTypingExpression() {
@@ -608,6 +634,9 @@ class CalculatorEngine(
     private fun persistHistory() {
         runCatching { historyStore?.save(history.toList()) }
     }
+
+    private fun historyOperandText(): String =
+        operandExpression ?: format(parseEntry())
 
     private fun parseEntry(): BigDecimal {
         var text = entry

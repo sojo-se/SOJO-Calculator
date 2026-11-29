@@ -21,8 +21,8 @@ Android, iOS and the web targets.
   `DEL` and `CE/C` share the red clear-key color.
 - Locale-aware decimal and thousands separators, read from the host system.
 - Landscape layout with a 50/50 split: display on the left, keypad on the right.
-- History records unary operations, `π`/`rnd`, binary results and intermediate
-  chain results.
+- History records unary operations and `π`/`rnd` immediately. Binary chains are
+  stored as one complete expression when `=` is pressed.
 - History is persisted locally and restored on the next app launch.
 
 The percent key is context-aware and evaluates immediately:
@@ -36,9 +36,10 @@ Examples of history entries:
 ```text
 √(25) = 5
 π = 3.141592653589793
-5 + 6 = 11
-11 − 2 = 9
+5 + 6 + 9 − 3 = 17
 ```
+
+Intermediate binary steps such as `5 + 6 = 11` are not stored separately.
 
 Memory is still session-only. History is stored in platform-local storage:
 SharedPreferences on Android, `NSUserDefaults` on iOS, a file under
