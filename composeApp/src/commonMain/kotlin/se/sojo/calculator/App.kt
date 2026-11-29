@@ -60,6 +60,12 @@ fun CalculatorApp(modifier: Modifier = Modifier) {
                         engine.deleteHistory(id)
                         state = engine.state
                     },
+                    onSelect = { entry ->
+                        if (engine.loadHistoryEntry(entry)) {
+                            state = engine.state
+                            showHistory = false
+                        }
+                    },
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {

@@ -25,6 +25,7 @@ internal fun encodeHistory(entries: List<HistoryEntry>): String =
             entry.id.toString(),
             entry.expression,
             entry.result,
+            entry.rawResult.orEmpty(),
         ).joinToString(FIELD_SEPARATOR.toString())
     }
 
@@ -35,10 +36,15 @@ internal fun decodeHistory(value: String?): List<HistoryEntry> {
         .split(ENTRY_SEPARATOR)
         .mapNotNull { line ->
             val parts = line.split(FIELD_SEPARATOR)
-            if (parts.size != 3) return@mapNotNull null
+            if (parts.size !in 3..4) return@mapNotNull null
 
             val id = parts[0].toLongOrNull() ?: return@mapNotNull null
-            HistoryEntry(id = id, expression = parts[1], result = parts[2])
+            HistoryEntry(
+                id = id,
+                expression = parts[1],
+                result = parts[2],
+                rawResult = parts.getOrNull(3)?.takeIf { it.isNotEmpty() },
+            )
         }
         .take(MAX_PERSISTED_HISTORY)
 }

@@ -234,13 +234,60 @@ class CalculatorEngineTest {
     }
 
     @Test
+    fun historyEntryCanBeRecalledAndContinued() {
+        val calculator = engine()
+            .enter("5")
+            .operator(Operator.ADD)
+            .enter("6")
+            .equalsNow()
+
+        val entry = calculator.state.history.first()
+        assertTrue(calculator.loadHistoryEntry(entry))
+        assertEquals("11", calculator.state.display)
+        assertEquals("5 + 6 =", calculator.state.expression)
+
+        calculator.operator(Operator.MULTIPLY).enter("3").equalsNow()
+        assertEquals("33", calculator.state.display)
+        assertEquals(2, calculator.state.history.size)
+        assertEquals("11 × 3 =", calculator.state.history.first().expression)
+    }
+
+    @Test
+    fun historyEntryCanBeRecalledFromLocalizedDisplayValue() {
+        val regional = RegionalSettings(
+            decimalSeparator = ',',
+            groupingSeparator = '\u00A0',
+        )
+        val calculator = CalculatorEngine(regional)
+        val entry = HistoryEntry(
+            id = 1,
+            expression = "1 000 + 234,5 =",
+            result = "1\u00A0234,5",
+        )
+
+        assertTrue(calculator.loadHistoryEntry(entry))
+        assertEquals("1\u00A0234,5", calculator.state.display)
+        assertEquals("1 000 + 234,5 =", calculator.state.expression)
+    }
+
+    @Test
     fun historyEncodingRoundTrips() {
         val entries = listOf(
-            HistoryEntry(1, "√(25) =", "5"),
-            HistoryEntry(2, "5 + 6 =", "11"),
+            HistoryEntry(1, "√(25) =", "5", "5"),
+            HistoryEntry(2, "5 + 6 =", "11", "11"),
         )
 
         assertEquals(entries, decodeHistory(encodeHistory(entries)))
+    }
+
+    @Test
+    fun legacyHistoryWithoutRawResultStillLoads() {
+        val encoded = "1\u001F5 + 6 =\u001F11"
+        val entry = decodeHistory(encoded).single()
+
+        assertEquals("5 + 6 =", entry.expression)
+        assertEquals("11", entry.result)
+        assertEquals(null, entry.rawResult)
     }
 
     @Test

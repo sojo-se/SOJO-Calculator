@@ -13,6 +13,8 @@ Android, iOS and the web targets.
 
 - Large auto-sized display with a history arrow and memory indicator.
 - History list (`Historik`) with per-entry delete and clear-all.
+- Click a history entry to close the history, load its result into the display,
+  and continue calculating from there.
 - Memory: `MC`, `MR`, `MS`, `M+`, `M−`.
 - Scientific: `^` (power), `x³`, `∛`, `π`, `rnd`, `1/x`, `x²`, `√`, `mod`, `%`.
 - Basic arithmetic with exact decimal addition, subtraction and multiplication.
@@ -40,6 +42,7 @@ Examples of history entries:
 ```
 
 Intermediate binary steps such as `5 + 6 = 11` are not stored separately.
+Clicking an entry recalls its result without removing the entry from history.
 
 Memory is still session-only. History is stored in platform-local storage:
 SharedPreferences on Android, `NSUserDefaults` on iOS, a file under

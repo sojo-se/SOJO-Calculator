@@ -30,6 +30,8 @@ data class HistoryEntry(
     val id: Long,
     val expression: String,
     val result: String,
+    /** Canonical dot-decimal value used when recalling the entry. */
+    val rawResult: String? = null,
 )
 
 /** Immutable snapshot of everything the UI needs to render. */
@@ -465,6 +467,32 @@ class CalculatorEngine(
         publish()
     }
 
+    /**
+     * Loads the result of a history entry into the display so the user can
+     * continue calculating from it.
+     */
+    fun loadHistoryEntry(historyEntry: HistoryEntry): Boolean {
+        val value = historyEntryValue(historyEntry) ?: return false
+
+        if (error != null) resetAll()
+
+        entry = canonical(value)
+        replaceOnNextDigit = true
+        hasOperand = true
+        accumulator = null
+        pendingOperator = null
+        lastOperator = null
+        lastOperand = null
+        operandExpression = null
+        unaryExpression = null
+        expressionText = historyEntry.expression
+        roundDisplay = true
+        error = null
+        chainParts.clear()
+        publish()
+        return true
+    }
+
     private fun inputConstant(value: BigDecimal, label: String) {
         if (error != null) resetAll()
 
@@ -624,7 +652,16 @@ class CalculatorEngine(
     }
 
     private fun addHistory(expression: String, result: BigDecimal) {
-        history.add(0, HistoryEntry(nextHistoryId++, expression, format(result)))
+        val rounded = result.round(DISPLAY_CONTEXT)
+        history.add(
+            0,
+            HistoryEntry(
+                id = nextHistoryId++,
+                expression = expression,
+                result = formatPlain(canonical(rounded), region),
+                rawResult = canonical(rounded),
+            ),
+        )
         if (history.size > MAX_HISTORY) {
             history.removeAt(history.lastIndex)
         }
@@ -637,6 +674,20 @@ class CalculatorEngine(
 
     private fun historyOperandText(): String =
         operandExpression ?: format(parseEntry())
+
+    private fun historyEntryValue(entry: HistoryEntry): BigDecimal? {
+        entry.rawResult?.let { raw ->
+            return runCatching { BigDecimal.parse(raw) }.getOrNull()
+        }
+
+        var text = entry.result
+        if (region.usesGrouping) {
+            text = text.replace(region.groupingSeparator.toString(), "")
+        }
+        text = text.replace(region.decimalSeparator, '.')
+        text = text.replace("\u00A0", "").replace(" ", "")
+        return runCatching { BigDecimal.parse(text) }.getOrNull()
+    }
 
     private fun parseEntry(): BigDecimal {
         var text = entry

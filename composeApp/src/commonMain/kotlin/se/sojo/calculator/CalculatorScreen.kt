@@ -399,6 +399,7 @@ internal fun HistoryView(
     onBack: () -> Unit,
     onClear: () -> Unit,
     onDelete: (Long) -> Unit,
+    onSelect: (HistoryEntry) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalCalculatorPalette.current
@@ -486,7 +487,7 @@ internal fun HistoryView(
                         .weight(1f),
                 ) {
                     items(state.history, key = { it.id }) { entry ->
-                        HistoryRow(entry = entry, onDelete = onDelete)
+                        HistoryRow(entry = entry, onDelete = onDelete, onSelect = onSelect)
                         HorizontalDivider(color = palette.divider)
                     }
                 }
@@ -499,6 +500,7 @@ internal fun HistoryView(
 private fun HistoryRow(
     entry: HistoryEntry,
     onDelete: (Long) -> Unit,
+    onSelect: (HistoryEntry) -> Unit,
 ) {
     val palette = LocalCalculatorPalette.current
 
@@ -525,6 +527,8 @@ private fun HistoryRow(
         Column(
             modifier = Modifier
                 .weight(1f)
+                .clip(RoundedCornerShape(8.dp))
+                .clickable { onSelect(entry) }
                 .padding(top = 2.dp, end = 6.dp),
         ) {
             Text(
