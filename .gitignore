@@ -20,6 +20,8 @@ iosApp/iosApp.xcodeproj/xcuserdata/
 iosApp/iosApp.xcodeproj/project.xcworkspace/xcuserdata/
 *.hprof
 bundles/
+# Local build output kept out of git
+/builds/
 
 # Local session/handover notes, not part of the published project
 /SESSION_NOTES.md

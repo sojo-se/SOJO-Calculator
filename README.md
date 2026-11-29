@@ -24,10 +24,15 @@ Installable packages are published on the
 | --- | --- |
 | Android 7.0+ | `SOJO-Calculator-<version>.apk` – signed release APK |
 | Windows 10/11 | `SOJO-Calculator-<version>.msi` – installer, or `…-windows-x64.zip` – portable |
-| macOS / Linux | Build from source: `:composeApp:packageDmg` / `:composeApp:packageDeb` |
+| macOS | `SOJO-Calculator-<version>.dmg` – app image |
+| Linux x86_64 | `sojo-calculator_<version>_amd64.deb` – Debian/Ubuntu package |
 
 Android asks you to allow installs from unknown sources. The MSI is not
-code-signed, so Windows SmartScreen may warn before running it.
+code-signed, so Windows SmartScreen may warn before running it, and the macOS
+app is not notarized, so Gatekeeper asks for confirmation the first time.
+
+Other platforms can be built from source with `:composeApp:packageDmg`,
+`:composeApp:packageDeb` or `:composeApp:packageMsi`.
 
 ## Screenshots
 
