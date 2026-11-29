@@ -31,12 +31,28 @@ fun App() {
 @Composable
 fun CalculatorApp(modifier: Modifier = Modifier) {
     val historyStore = rememberHistoryStore()
+    val settingsStore = rememberSettingsStore()
+    val keyFeedback = rememberKeyFeedback()
     val region = remember { systemRegionalSettings() }
     val engine = remember(region, historyStore) {
         CalculatorEngine(region, historyStore = historyStore)
     }
     var state by remember { mutableStateOf(engine.state) }
     var showHistory by remember { mutableStateOf(false) }
+    var feedbackEnabled by remember {
+        mutableStateOf(
+            runCatching { settingsStore.isKeyFeedbackEnabled() }.getOrDefault(true),
+        )
+    }
+
+    val onFeedback: () -> Unit = {
+        if (feedbackEnabled) keyFeedback.perform()
+    }
+    val onToggleFeedback: () -> Unit = {
+        feedbackEnabled = !feedbackEnabled
+        runCatching { settingsStore.setKeyFeedbackEnabled(feedbackEnabled) }
+        if (feedbackEnabled) keyFeedback.perform()
+    }
 
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -75,6 +91,10 @@ fun CalculatorApp(modifier: Modifier = Modifier) {
                     region = region,
                     onStateChanged = { state = engine.state },
                     onOpenHistory = { showHistory = true },
+                    onFeedback = onFeedback,
+                    feedbackEnabled = feedbackEnabled,
+                    showFeedbackToggle = supportsKeyFeedback,
+                    onToggleFeedback = onToggleFeedback,
                     modifier = Modifier.fillMaxSize(),
                 )
             }

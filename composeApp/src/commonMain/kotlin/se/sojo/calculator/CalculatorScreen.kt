@@ -2,6 +2,7 @@ package se.sojo.calculator
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,12 +30,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.abs
 
 private sealed interface CalculatorKey {
     data class Digit(val value: Char) : CalculatorKey
@@ -65,9 +71,14 @@ internal fun CalculatorView(
     region: RegionalSettings,
     onStateChanged: () -> Unit,
     onOpenHistory: () -> Unit,
+    onFeedback: () -> Unit,
+    feedbackEnabled: Boolean,
+    showFeedbackToggle: Boolean,
+    onToggleFeedback: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val onKey: (CalculatorKey) -> Unit = { key ->
+        onFeedback()
         when (key) {
             is CalculatorKey.Digit -> engine.inputDigit(key.value)
             CalculatorKey.Decimal -> engine.inputDecimalSeparator()
@@ -98,6 +109,9 @@ internal fun CalculatorView(
                 DisplayPanel(
                     state = state,
                     onOpenHistory = onOpenHistory,
+                    feedbackEnabled = feedbackEnabled,
+                    showFeedbackToggle = showFeedbackToggle,
+                    onToggleFeedback = onToggleFeedback,
                     modifier = Modifier
                         .weight(0.5f)
                         .fillMaxHeight(),
@@ -119,6 +133,9 @@ internal fun CalculatorView(
                 DisplayPanel(
                     state = state,
                     onOpenHistory = onOpenHistory,
+                    feedbackEnabled = feedbackEnabled,
+                    showFeedbackToggle = showFeedbackToggle,
+                    onToggleFeedback = onToggleFeedback,
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1.05f),
@@ -142,6 +159,9 @@ internal fun CalculatorView(
 private fun DisplayPanel(
     state: CalculatorState,
     onOpenHistory: () -> Unit,
+    feedbackEnabled: Boolean,
+    showFeedbackToggle: Boolean,
+    onToggleFeedback: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalCalculatorPalette.current
@@ -151,7 +171,25 @@ private fun DisplayPanel(
         shape = RoundedCornerShape(26.dp),
         color = palette.displayBackground,
     ) {
-        Box(Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .pointerInput(onOpenHistory) {
+                    var dragDistance = 0f
+                    detectVerticalDragGestures(
+                        onDragStart = { dragDistance = 0f },
+                        onVerticalDrag = { change, dragAmount ->
+                            change.consume()
+                            dragDistance += dragAmount
+                        },
+                        onDragEnd = {
+                            if (abs(dragDistance) >= 40.dp.toPx()) {
+                                onOpenHistory()
+                            }
+                        },
+                    )
+                },
+        ) {
             if (state.memoryActive) {
                 Text(
                     text = "M",
@@ -167,16 +205,56 @@ private fun DisplayPanel(
             Box(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = 8.dp)
-                    .size(38.dp)
+                    .padding(top = 4.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
-                    .clickable(onClick = onOpenHistory),
+                    .clickable(
+                        role = Role.Button,
+                        onClickLabel = "Öppna historik",
+                        onClick = onOpenHistory,
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
                 ChevronIcon(
                     up = false,
                     color = palette.displayContent.copy(alpha = 0.8f),
+                    modifier = Modifier.size(20.dp),
                 )
+            }
+
+            if (showFeedbackToggle) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 8.dp, end = 10.dp)
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .semantics {
+                            contentDescription = if (feedbackEnabled) {
+                                "Knappfeedback på"
+                            } else {
+                                "Knappfeedback av"
+                            }
+                        }
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = if (feedbackEnabled) {
+                                "Stäng av knappfeedback"
+                            } else {
+                                "Slå på knappfeedback"
+                            },
+                            onClick = onToggleFeedback,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    FeedbackIcon(
+                        enabled = feedbackEnabled,
+                        color = palette.displayContent.copy(
+                            alpha = if (feedbackEnabled) 0.85f else 0.35f,
+                        ),
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
             }
 
             Column(
@@ -410,59 +488,84 @@ internal fun HistoryView(
         color = palette.displayBackground,
     ) {
         Column(Modifier.fillMaxSize()) {
-            Box(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp),
-                contentAlignment = Alignment.Center,
+                    .pointerInput(onBack) {
+                        var dragDistance = 0f
+                        detectVerticalDragGestures(
+                            onDragStart = { dragDistance = 0f },
+                            onVerticalDrag = { change, dragAmount ->
+                                change.consume()
+                                dragDistance += dragAmount
+                            },
+                            onDragEnd = {
+                                if (abs(dragDistance) >= 40.dp.toPx()) {
+                                    onBack()
+                                }
+                            },
+                        )
+                    },
             ) {
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .clickable(onClick = onBack),
+                        .fillMaxWidth()
+                        .padding(top = 6.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    ChevronIcon(
-                        up = true,
-                        color = palette.displayContent.copy(alpha = 0.85f),
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .clickable(
+                                role = Role.Button,
+                                onClickLabel = "Stäng historik",
+                                onClick = onBack,
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        ChevronIcon(
+                            up = true,
+                            color = palette.displayContent.copy(alpha = 0.85f),
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
                 }
-            }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp)
-                    .padding(horizontal = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
+                Row(
                     modifier = Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .clickable(onClick = onClear),
-                    contentAlignment = Alignment.Center,
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TrashIcon(
-                        color = palette.displayContent.copy(alpha = 0.8f),
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .clickable(onClick = onClear),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        TrashIcon(
+                            color = palette.displayContent.copy(alpha = 0.8f),
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
 
-                Box(
-                    modifier = Modifier.weight(1f),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = "Historik",
-                        color = palette.displayContent,
-                        fontSize = 21.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
+                    Box(
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = "Historik",
+                            color = palette.displayContent,
+                            fontSize = 21.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
 
-                Spacer(Modifier.size(44.dp))
+                    Spacer(Modifier.size(44.dp))
+                }
             }
 
             HorizontalDivider(color = palette.divider)

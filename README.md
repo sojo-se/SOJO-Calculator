@@ -15,6 +15,10 @@ Android, iOS and the web targets.
 - History list (`Historik`) with per-entry delete and clear-all.
 - Click a history entry to close the history, load its result into the display,
   and continue calculating from there.
+- Toggleable key feedback: haptics on Android/iOS, a short click on desktop and
+  vibration on supported web devices.
+- Swipe the display to open history and swipe the history header to close it.
+  The history arrow also has a larger touch target.
 - Memory: `MC`, `MR`, `MS`, `M+`, `M−`.
 - Scientific: `^` (power), `x³`, `∛`, `π`, `rnd`, `1/x`, `x²`, `√`, `mod`, `%`.
 - Basic arithmetic with exact decimal addition, subtraction and multiplication.
@@ -44,9 +48,10 @@ Examples of history entries:
 Intermediate binary steps such as `5 + 6 = 11` are not stored separately.
 Clicking an entry recalls its result without removing the entry from history.
 
-Memory is still session-only. History is stored in platform-local storage:
-SharedPreferences on Android, `NSUserDefaults` on iOS, a file under
-`~/.sojo-calculator/` on desktop, and `localStorage` on JS/WasmJS.
+Memory is still session-only. History and the key-feedback setting are stored in
+platform-local storage: SharedPreferences on Android, `NSUserDefaults` on iOS,
+desktop preferences/a file under `~/.sojo-calculator/`, and `localStorage` on
+JS/WasmJS.
 
 ## Toolchain
 
@@ -225,6 +230,7 @@ SOJOCalculator/
 │       │   ├── App.kt
 │       │   ├── CalculatorEngine.kt
 │       │   ├── CalculatorScreen.kt
+│       │   ├── Feedback.kt
 │       │   ├── HistoryStore.kt
 │       │   ├── Icons.kt
 │       │   ├── RegionalSettings.kt

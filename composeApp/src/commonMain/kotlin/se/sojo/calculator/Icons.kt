@@ -90,6 +90,61 @@ internal fun TrashIcon(
 }
 
 @Composable
+internal fun FeedbackIcon(
+    enabled: Boolean,
+    color: Color,
+    modifier: Modifier = Modifier.size(20.dp),
+) {
+    Canvas(modifier) {
+        val stroke = 1.8.dp.toPx()
+        val phoneLeft = size.width * 0.37f
+        val phoneRight = size.width * 0.63f
+        val phoneTop = size.height * 0.18f
+        val phoneBottom = size.height * 0.82f
+
+        drawRoundRect(
+            color = color,
+            topLeft = Offset(phoneLeft, phoneTop),
+            size = Size(phoneRight - phoneLeft, phoneBottom - phoneTop),
+            cornerRadius = CornerRadius(size.width * 0.06f),
+            style = Stroke(width = stroke),
+        )
+
+        val waveStyle = Stroke(width = stroke, cap = StrokeCap.Round)
+        val leftWave = Path().apply {
+            moveTo(size.width * 0.30f, size.height * 0.32f)
+            quadraticTo(
+                size.width * 0.17f,
+                size.height * 0.50f,
+                size.width * 0.30f,
+                size.height * 0.68f,
+            )
+        }
+        val rightWave = Path().apply {
+            moveTo(size.width * 0.70f, size.height * 0.32f)
+            quadraticTo(
+                size.width * 0.83f,
+                size.height * 0.50f,
+                size.width * 0.70f,
+                size.height * 0.68f,
+            )
+        }
+        drawPath(leftWave, color, style = waveStyle)
+        drawPath(rightWave, color, style = waveStyle)
+
+        if (!enabled) {
+            drawLine(
+                color = color,
+                start = Offset(size.width * 0.18f, size.height * 0.84f),
+                end = Offset(size.width * 0.82f, size.height * 0.16f),
+                strokeWidth = stroke * 1.2f,
+                cap = StrokeCap.Round,
+            )
+        }
+    }
+}
+
+@Composable
 internal fun ChevronIcon(
     up: Boolean,
     color: Color,
