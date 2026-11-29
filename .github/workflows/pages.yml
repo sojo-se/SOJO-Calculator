@@ -1,7 +1,10 @@
 name: Web demo
 
-# Builds the WasmJS app and publishes it to GitHub Pages.
+# Builds the WasmJS and JS apps and publishes them to GitHub Pages.
 # One-time setup: repository Settings -> Pages -> Source = GitHub Actions.
+#
+#   /      WasmJS build (default)
+#   /js/   JavaScript build, used as a fallback on browsers without WasmGC
 
 on:
   push:
@@ -30,14 +33,20 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build WasmJS distribution
-        run: ./gradlew :composeApp:wasmJsBrowserDistribution
+      - name: Build web distributions
+        run: ./gradlew :composeApp:wasmJsBrowserDistribution :composeApp:jsBrowserDistribution
+
+      - name: Assemble the Pages site
+        run: |
+          mkdir -p site/js
+          cp -R composeApp/build/dist/wasmJs/productionExecutable/. site/
+          cp -R composeApp/build/dist/js/productionExecutable/. site/js/
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: composeApp/build/dist/wasmJs/productionExecutable
+          path: site
 
   deploy:
     needs: build

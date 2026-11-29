@@ -9,6 +9,17 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <title>SOJO Calculator</title>
+    <script>
+        // The Compose Wasm target needs WasmGC. On browsers without it, fall back
+        // to the JavaScript build that GitHub Pages serves from ./js/.
+        if (typeof WebAssembly !== "object" || !WebAssembly.validate ||
+            !WebAssembly.validate(new Uint8Array([
+                0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00,
+                0x01, 0x05, 0x01, 0x5f, 0x01, 0x78, 0x00
+            ]))) {
+            location.replace("js/");
+        }
+    </script>
     <style>
         html, body {
             width: 100%;

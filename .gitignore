@@ -6,6 +6,10 @@ build/
 *.iml
 local.properties
 iosApp/Configuration/Config.local.xcconfig
+# Android release signing stays local
+keystore.properties
+*.jks
+*.keystore
 .DS_Store
 captures/
 .externalNativeBuild/

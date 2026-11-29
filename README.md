@@ -12,7 +12,22 @@ Android, iOS and the web targets.
 **Try it in the browser:** <https://sojo-se.github.io/SOJO-Calculator/>
 
 The web demo is the WasmJS build, published to GitHub Pages by the
-[Web demo](.github/workflows/pages.yml) workflow.
+[Web demo](.github/workflows/pages.yml) workflow. Browsers without WasmGC are
+redirected to the JavaScript build at `/js/`.
+
+## Download
+
+Installable packages are published on the
+[releases page](https://github.com/sojo-se/SOJO-Calculator/releases).
+
+| Platform | Package |
+| --- | --- |
+| Android 7.0+ | `SOJO-Calculator-<version>.apk` – signed release APK |
+| Windows 10/11 | `SOJO-Calculator-<version>.msi` – installer, or `…-windows-x64.zip` – portable |
+| macOS / Linux | Build from source: `:composeApp:packageDmg` / `:composeApp:packageDeb` |
+
+Android asks you to allow installs from unknown sources. The MSI is not
+code-signed, so Windows SmartScreen may warn before running it.
 
 ## Screenshots
 
