@@ -22,7 +22,8 @@ Android, iOS and the web targets.
 - **History:** tap the centre arrow or swipe on the display to open it. Select a
   row to close history and continue from its result. The row trash icon deletes
   that entry; the header trash icon clears all history.
-- **Detailed guide (Swedish):** [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
+- **Detailed guide (Swedish):** [Markdown](docs/USER_GUIDE.md) ·
+  [PDF](docs/USER_GUIDE.pdf)
 
 ## Documentation
 

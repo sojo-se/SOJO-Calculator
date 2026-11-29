@@ -3,6 +3,8 @@
 En enkel guide till feedbackknappen och historiken. Resten fungerar som en
 vanlig miniräknare.
 
+> PDF-version: [SOJO Calculator – Snabbguide](USER_GUIDE.pdf)
+
 ## Feedback – vibration eller ljud
 
 Feedbackknappen sitter **uppe till höger i den svarta displayen** och ser ut som
@@ -73,4 +75,5 @@ under tiden du räknar men läggs inte till som egna historikposter.
 ## Bilder
 
 <img src="screenshots/calculator-light.png" width="260" alt="Räknaren i ljust läge">
+<img src="screenshots/calculator-dark.png" width="260" alt="Räknaren i mörkt läge">
 <img src="screenshots/history-light.png" width="260" alt="Historik">
