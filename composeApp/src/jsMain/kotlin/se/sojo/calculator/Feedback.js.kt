@@ -1,4 +1,4 @@
-package se.sojo.calculator
+﻿package se.sojo.calculator
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -24,7 +24,7 @@ private class BrowserSettingsStore : SettingsStore {
 }
 
 private fun vibrate() {
-    js("if (navigator.vibrate) navigator.vibrate(8)")
+    js("navigator.vibrate && navigator.vibrate(8)")
 }
 
 private fun storageGet(key: String): String? =

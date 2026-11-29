@@ -1,4 +1,4 @@
-package se.sojo.calculator
+﻿package se.sojo.calculator
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -26,7 +26,7 @@ private class BrowserSettingsStore : SettingsStore {
 
 @OptIn(ExperimentalWasmJsInterop::class)
 private fun vibrate(): Unit =
-    js("if (navigator.vibrate) navigator.vibrate(8)")
+    js("navigator.vibrate && navigator.vibrate(8)")
 
 @OptIn(ExperimentalWasmJsInterop::class)
 private fun storageGet(key: String): String? =
