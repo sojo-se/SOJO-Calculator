@@ -99,7 +99,7 @@ internal fun CalculatorView(
                     state = state,
                     onOpenHistory = onOpenHistory,
                     modifier = Modifier
-                        .weight(0.42f)
+                        .weight(0.5f)
                         .fillMaxHeight(),
                 )
 
@@ -110,7 +110,7 @@ internal fun CalculatorView(
                     onKey = onKey,
                     spacing = 6.dp,
                     modifier = Modifier
-                        .weight(0.58f)
+                        .weight(0.5f)
                         .fillMaxHeight(),
                 )
             }
