@@ -15,6 +15,15 @@ Android, iOS and the web targets.
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/calculator-light.png" width="240" alt="Calculator in light mode"> | <img src="docs/screenshots/calculator-dark.png" width="240" alt="Calculator in dark mode"> | <img src="docs/screenshots/history-light.png" width="240" alt="History list"> |
 
+## Quick guide
+
+- **Feedback:** tap the vibrating-phone icon at the top-right of the display.
+  A slash means it is off. The setting is saved between launches.
+- **History:** tap the centre arrow or swipe on the display to open it. Select a
+  row to close history and continue from its result. The row trash icon deletes
+  that entry; the header trash icon clears all history.
+- **Detailed guide (Swedish):** [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
+
 ## Documentation
 
 - [Architecture and platform notes](docs/ARCHITECTURE.md)
@@ -264,6 +273,7 @@ SOJOCalculator/
 │       └── wasmJsMain/
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── USER_GUIDE.md
 │   ├── diagrams/
 │   └── screenshots/
 ├── icons/
