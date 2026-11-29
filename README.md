@@ -237,6 +237,10 @@ Platform icons are generated from `icons/app.svg` / `icons/generate-icons.ps1`:
 The desktop `iconFile.set(...)` lines in `composeApp/build.gradle.kts` point to
 the generated files in `icons/` and are active for packaged desktop builds.
 
+## License
+
+MIT License. See [LICENSE](LICENSE).
+
 ## Layout
 
 ```
