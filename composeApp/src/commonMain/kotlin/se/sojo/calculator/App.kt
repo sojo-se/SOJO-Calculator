@@ -30,8 +30,11 @@ fun App() {
  */
 @Composable
 fun CalculatorApp(modifier: Modifier = Modifier) {
+    val historyStore = rememberHistoryStore()
     val region = remember { systemRegionalSettings() }
-    val engine = remember(region) { CalculatorEngine(region) }
+    val engine = remember(region, historyStore) {
+        CalculatorEngine(region, historyStore = historyStore)
+    }
     var state by remember { mutableStateOf(engine.state) }
     var showHistory by remember { mutableStateOf(false) }
 

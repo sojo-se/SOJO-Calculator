@@ -1,0 +1,3 @@
+// Copy this file to Config.local.xcconfig and replace the placeholder with
+// your Apple Development Team ID. Config.local.xcconfig is ignored by git.
+TEAM_ID = YOUR_TEAM_ID

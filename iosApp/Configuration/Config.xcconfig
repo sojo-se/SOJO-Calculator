@@ -1,3 +1,7 @@
-TEAM_ID=
-BUNDLE_ID=se.sojo.calculator
-APP_NAME=SOJO Calculator
+// Optional local signing settings. Copy Config.local.xcconfig.example to
+// Config.local.xcconfig and set TEAM_ID there. The local file is ignored by git.
+TEAM_ID =
+BUNDLE_ID = se.sojo.calculator
+APP_NAME = SOJO Calculator
+
+#include? "Config.local.xcconfig"

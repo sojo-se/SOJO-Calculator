@@ -11,6 +11,9 @@ class CalculatorEngineTest {
 
     private fun engine() = CalculatorEngine(dotRegion)
 
+    private fun engine(store: HistoryStore) =
+        CalculatorEngine(dotRegion, historyStore = store)
+
     private fun CalculatorEngine.enter(text: String): CalculatorEngine {
         text.forEach { character ->
             when (character) {
@@ -141,19 +144,103 @@ class CalculatorEngineTest {
     }
 
     @Test
-    fun chainedOperatorDoesNotCreateIntermediateHistory() {
+    fun chainedOperatorCreatesIntermediateHistory() {
         val calculator = engine()
             .enter("5")
             .operator(Operator.ADD)
             .enter("6")
             .operator(Operator.SUBTRACT)
 
-        assertTrue(calculator.state.history.isEmpty())
+        assertEquals(1, calculator.state.history.size)
+        assertEquals("5 + 6 =", calculator.state.history.first().expression)
+        assertEquals("11", calculator.state.history.first().result)
         assertEquals("11", calculator.state.display)
 
         calculator.enter("4").equalsNow()
         assertEquals("7", calculator.state.display)
-        assertEquals("11 − 4 =", calculator.state.history.single().expression)
+        assertEquals(2, calculator.state.history.size)
+        assertEquals("11 − 4 =", calculator.state.history[0].expression)
+        assertEquals("7", calculator.state.history[0].result)
+        assertEquals("5 + 6 =", calculator.state.history[1].expression)
+    }
+
+    @Test
+    fun unaryOperationCreatesHistoryEntry() {
+        val calculator = engine().enter("25").unary(UnaryOperation.SQUARE_ROOT)
+
+        assertEquals("5", calculator.state.display)
+        assertEquals("√(25)", calculator.state.expression)
+        assertEquals("√(25) =", calculator.state.history.first().expression)
+        assertEquals("5", calculator.state.history.first().result)
+
+        calculator.equalsNow()
+        assertEquals(1, calculator.state.history.size)
+    }
+
+    @Test
+    fun unaryInsideBinaryExpressionCreatesBothHistoryEntries() {
+        val calculator = engine()
+            .enter("5")
+            .operator(Operator.ADD)
+            .enter("25")
+            .unary(UnaryOperation.SQUARE_ROOT)
+            .equalsNow()
+
+        assertEquals(2, calculator.state.history.size)
+        assertEquals("5 + √(25) =", calculator.state.history[0].expression)
+        assertEquals("10", calculator.state.history[0].result)
+        assertEquals("√(25) =", calculator.state.history[1].expression)
+        assertEquals("5", calculator.state.history[1].result)
+    }
+
+    @Test
+    fun constantsCreateHistoryEntries() {
+        val pi = engine().apply { inputPi() }
+        assertEquals("π =", pi.state.history.first().expression)
+        assertEquals("3.141592653589793", pi.state.history.first().result)
+        assertEquals("π", pi.state.expression)
+
+        val random = engine().apply { inputRandom() }
+        assertEquals("rnd =", random.state.history.first().expression)
+        assertTrue(random.state.history.first().result.toDouble() in 0.0..0.999999)
+    }
+
+    @Test
+    fun historyPersistsAcrossEngineInstances() {
+        val store = FakeHistoryStore()
+        engine(store)
+            .enter("5")
+            .operator(Operator.ADD)
+            .enter("6")
+            .equalsNow()
+
+        val restored = engine(store)
+        assertEquals(1, restored.state.history.size)
+        assertEquals("5 + 6 =", restored.state.history.first().expression)
+        assertEquals("11", restored.state.history.first().result)
+    }
+
+    @Test
+    fun historyClearIsPersisted() {
+        val store = FakeHistoryStore()
+        val calculator = engine(store)
+            .enter("5")
+            .operator(Operator.ADD)
+            .enter("6")
+            .equalsNow()
+
+        calculator.clearHistory()
+        assertTrue(engine(store).state.history.isEmpty())
+    }
+
+    @Test
+    fun historyEncodingRoundTrips() {
+        val entries = listOf(
+            HistoryEntry(1, "√(25) =", "5"),
+            HistoryEntry(2, "5 + 6 =", "11"),
+        )
+
+        assertEquals(entries, decodeHistory(encodeHistory(entries)))
     }
 
     @Test
@@ -307,5 +394,15 @@ class CalculatorEngineTest {
             assertTrue(value >= 0.0)
             assertTrue(value < 1.0)
         }
+    }
+}
+
+private class FakeHistoryStore(
+    var savedEntries: List<HistoryEntry> = emptyList(),
+) : HistoryStore {
+    override fun load(): List<HistoryEntry> = savedEntries
+
+    override fun save(entries: List<HistoryEntry>) {
+        savedEntries = entries
     }
 }

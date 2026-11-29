@@ -113,8 +113,8 @@ compose.desktop {
             description = "SOJO Calculator"
             vendor = "SOJO"
 
-            // Platform icon files are in ../icons. Uncomment the iconFile lines
-            // when you are ready to use them in packaged desktop builds.
+            // Platform icon files live in ../icons and are used for packaged
+            // desktop builds.
             windows {
                 iconFile.set(project.file("../icons/app.ico"))
                 shortcut = true

@@ -5,6 +5,7 @@ build/
 .idea/
 *.iml
 local.properties
+iosApp/Configuration/Config.local.xcconfig
 .DS_Store
 captures/
 .externalNativeBuild/

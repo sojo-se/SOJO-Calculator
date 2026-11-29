@@ -49,8 +49,13 @@ data class CalculatorState(
 class CalculatorEngine(
     private val region: RegionalSettings = RegionalSettings(),
     private val mathContext: MathContext = MathContext.DECIMAL128,
+    private val historyStore: HistoryStore? = null,
 ) {
-    var state: CalculatorState = CalculatorState()
+    private val loadedHistory = runCatching {
+        historyStore?.load().orEmpty()
+    }.getOrDefault(emptyList()).take(MAX_HISTORY)
+
+    var state: CalculatorState = CalculatorState(history = loadedHistory)
         private set
 
     private var entry: String = "0"
@@ -67,8 +72,8 @@ class CalculatorEngine(
     private var error: String? = null
     private var roundDisplay: Boolean = false
 
-    private val history = mutableListOf<HistoryEntry>()
-    private var nextHistoryId: Long = 1L
+    private val history = loadedHistory.toMutableList()
+    private var nextHistoryId: Long = (loadedHistory.maxOfOrNull { it.id } ?: 0L) + 1L
 
     fun inputDigit(digit: Char) {
         require(digit in '0'..'9') { "Only digits 0-9 are supported" }
@@ -158,8 +163,15 @@ class CalculatorEngine(
 
         if (activeOperator != null) {
             if (hasOperand) {
-                val result = compute(accumulator ?: BigDecimal.ZERO, activeOperator, current)
+                val left = accumulator ?: BigDecimal.ZERO
+                val rightText = operandExpression ?: format(current)
+                val result = compute(left, activeOperator, current)
                     ?: return publish()
+
+                addHistory(
+                    expression = "${format(left)} ${activeOperator.symbol} $rightText =",
+                    result = result,
+                )
                 accumulator = result
                 entry = canonical(result)
                 roundDisplay = true
@@ -304,6 +316,8 @@ class CalculatorEngine(
         lastOperator = null
         lastOperand = null
 
+        addHistory(expression = "$unaryText =", result = result)
+
         val activeOperator = pendingOperator
         if (activeOperator != null) {
             operandExpression = unaryText
@@ -311,7 +325,7 @@ class CalculatorEngine(
             expressionText = "${format(accumulator ?: BigDecimal.ZERO)} ${activeOperator.symbol} $unaryText"
         } else {
             operandExpression = null
-            unaryExpression = unaryText
+            unaryExpression = null
             expressionText = unaryText
         }
 
@@ -423,11 +437,13 @@ class CalculatorEngine(
 
     fun deleteHistory(id: Long) {
         history.removeAll { it.id == id }
+        persistHistory()
         publish()
     }
 
     fun clearHistory() {
         history.clear()
+        persistHistory()
         publish()
     }
 
@@ -440,6 +456,8 @@ class CalculatorEngine(
         lastOperator = null
         lastOperand = null
 
+        addHistory(expression = "$label =", result = value)
+
         val operator = pendingOperator
         if (operator != null) {
             operandExpression = label
@@ -447,7 +465,7 @@ class CalculatorEngine(
             expressionText = "${format(accumulator ?: BigDecimal.ZERO)} ${operator.symbol} $label"
         } else {
             operandExpression = null
-            unaryExpression = label
+            unaryExpression = null
             expressionText = label
         }
         roundDisplay = true
@@ -584,6 +602,11 @@ class CalculatorEngine(
         if (history.size > MAX_HISTORY) {
             history.removeAt(history.lastIndex)
         }
+        persistHistory()
+    }
+
+    private fun persistHistory() {
+        runCatching { historyStore?.save(history.toList()) }
     }
 
     private fun parseEntry(): BigDecimal {

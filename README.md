@@ -20,15 +20,29 @@ Android, iOS and the web targets.
 - Distinct memory, function, number and operator key groups in both themes.
   `DEL` and `CE/C` share the red clear-key color.
 - Locale-aware decimal and thousands separators, read from the host system.
-- Landscape layout with the display on the left and the keypad on the right.
+- Landscape layout with a 50/50 split: display on the left, keypad on the right.
+- History records unary operations, `π`/`rnd`, binary results and intermediate
+  chain results.
+- History is persisted locally and restored on the next app launch.
 
 The percent key is context-aware and evaluates immediately:
 `200 − 10%` gives `180` without pressing `=`.
 
 Computed results keep full internal precision, while the display and history are
 rounded to 16 significant digits so values such as `π` stay large and readable.
-Only completed calculations are written to history; intermediate chain steps
-such as `5 + 6` in `5 + 6 − 2` are not duplicated there.
+
+Examples of history entries:
+
+```text
+√(25) = 5
+π = 3.141592653589793
+5 + 6 = 11
+11 − 2 = 9
+```
+
+Memory is still session-only. History is stored in platform-local storage:
+SharedPreferences on Android, `NSUserDefaults` on iOS, a file under
+`~/.sojo-calculator/` on desktop, and `localStorage` on JS/WasmJS.
 
 ## Toolchain
 
@@ -177,9 +191,11 @@ restore the JitPack coordinate before committing so other clones keep working.
 ./gradlew :composeApp:desktopTest
 ```
 
-For iOS, open `iosApp/iosApp.xcodeproj` in Xcode 15.2 or newer, set your
-`TEAM_ID` in `iosApp/Configuration/Config.xcconfig`, and run the `iosApp`
-scheme. The Xcode build phase invokes
+For iOS, open `iosApp/iosApp.xcodeproj` in Xcode 15.2 or newer. Copy
+`iosApp/Configuration/Config.local.xcconfig.example` to
+`iosApp/Configuration/Config.local.xcconfig`, set your Apple Development
+`TEAM_ID` there, and run the `iosApp` scheme. The local file is ignored by git,
+so the team ID is not committed. The Xcode build phase invokes
 `:composeApp:embedAndSignAppleFrameworkForXcode` through `bash ./gradlew`, so
 the wrapper does not need to be marked executable on Windows.
 
@@ -192,9 +208,8 @@ Platform icons are generated from `icons/app.svg` / `icons/generate-icons.ps1`:
 - Windows `.ico`, macOS `.icns` and Linux `.png` desktop icons
 - JS/WasmJS favicons and Apple touch icon
 
-The desktop `iconFile.set(...)` lines in `composeApp/build.gradle.kts` are
-intentionally commented out. The files already exist in `icons/`, so uncomment
-the line for the platform you are packaging.
+The desktop `iconFile.set(...)` lines in `composeApp/build.gradle.kts` point to
+the generated files in `icons/` and are active for packaged desktop builds.
 
 ## Layout
 
@@ -206,6 +221,7 @@ SOJOCalculator/
 │       │   ├── App.kt
 │       │   ├── CalculatorEngine.kt
 │       │   ├── CalculatorScreen.kt
+│       │   ├── HistoryStore.kt
 │       │   ├── Icons.kt
 │       │   ├── RegionalSettings.kt
 │       │   └── Theme.kt
