@@ -9,6 +9,11 @@ The desktop app is a single undecorated window with an integrated title bar and
 one close button. The shared calculator surface is also used unchanged by
 Android, iOS and the web targets.
 
+**Try it in the browser:** <https://sojo-se.github.io/SOJO-Calculator/>
+
+The web demo is the WasmJS build, published to GitHub Pages by the
+[Web demo](.github/workflows/pages.yml) workflow.
+
 ## Screenshots
 
 | Light | Dark | History |

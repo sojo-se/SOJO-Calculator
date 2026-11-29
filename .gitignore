@@ -17,6 +17,9 @@ iosApp/iosApp.xcodeproj/project.xcworkspace/xcuserdata/
 *.hprof
 bundles/
 
+# Local session/handover notes, not part of the published project
+/SESSION_NOTES.md
+
 kotlin-js-store/
 kotlin-js-store-*
 composeApp/.kotlin/
