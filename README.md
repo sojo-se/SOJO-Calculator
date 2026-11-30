@@ -24,7 +24,7 @@ Installable packages are published on the
 | --- | --- |
 | Android 7.0+ | `SOJO-Calculator-<version>.apk` – signed release APK |
 | Windows 10/11 | `SOJO-Calculator-<version>.msi` – installer, or `…-windows-x64.zip` – portable |
-| macOS | `SOJO-Calculator-<version>.dmg` – app image |
+| macOS (Intel x86_64) | `SOJO-Calculator-<version>.dmg` – needs Rosetta 2 on Apple Silicon |
 | Linux x86_64 | `sojo-calculator_<version>_amd64.deb` – Debian/Ubuntu package |
 
 Android asks you to allow installs from unknown sources. The MSI is not
