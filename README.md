@@ -77,7 +77,7 @@ repository.
 - Swipe the display to open history and swipe the history header to close it.
   The history arrow also has a larger touch target.
 - Memory: `MC`, `MR`, `MS`, `M+`, `M−`.
-- Scientific: `^` (power), `x³`, `∛`, `π`, `rnd`, `1/x`, `x²`, `√`, `mod`, `%`.
+- Scientific: `^` (power), `x³`, `³√`, `π`, `rnd`, `1/x`, `x²`, `√`, `mod`, `%`.
 - Basic arithmetic with exact decimal addition, subtraction and multiplication.
 - `DEL` backspace and a two-stage `CE/C` key (clear entry, then clear all).
 - Distinct memory, function, number and operator key groups in both themes.

@@ -364,7 +364,9 @@ class CalculatorEngine(
             UnaryOperation.SQUARE -> "$operandText²"
             UnaryOperation.CUBE -> "$operandText³"
             UnaryOperation.SQUARE_ROOT -> "√($operandText)"
-            UnaryOperation.CUBE_ROOT -> "∛($operandText)"
+            // Built from "³" and "√" rather than U+221B "∛": the font used by
+            // the web build has no glyph for U+221B and would show a box.
+            UnaryOperation.CUBE_ROOT -> "³√($operandText)"
             UnaryOperation.PERCENT -> "$operandText%"
         }
 

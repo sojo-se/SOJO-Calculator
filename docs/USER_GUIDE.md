@@ -68,7 +68,7 @@ under tiden du räknar men läggs inte till som egna historikposter.
 | `+/-` | Byter tecken |
 | `%` | Räknar ut procent direkt |
 | `MC` / `MR` / `MS` / `M+` / `M−` | Minne: rensa, hämta, spara, addera, subtrahera |
-| `√`, `x²`, `x³`, `1/x`, `∛` | Enkla funktioner |
+| `√`, `x²`, `x³`, `1/x`, `³√` | Enkla funktioner |
 | `^`, `mod` | Potens och modulo |
 | `π`, `rnd` | Pi och slumpvärde |
 

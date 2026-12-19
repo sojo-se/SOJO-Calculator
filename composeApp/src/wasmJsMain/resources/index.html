@@ -63,6 +63,17 @@
                 box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
             }
         }
+
+        /* On a wide and tall window the calculator switches to the landscape
+           layout: display on the left, keypad on the right. */
+        @media (min-width: 1000px) and (min-height: 640px) {
+            #composeApp {
+                width: 920px;
+                height: 560px;
+                max-width: calc(100vw - 48px);
+                max-height: calc(100vh - 48px);
+            }
+        }
     </style>
 </head>
 <body>

@@ -354,7 +354,7 @@ private fun Keypad(
         KeyRow(Modifier.weight(0.8f)) {
             Key("^", KeyStyle.Function, { onKey(CalculatorKey.OperatorKey(Operator.POWER)) })
             Key("x³", KeyStyle.Function, { onKey(CalculatorKey.Unary(UnaryOperation.CUBE)) })
-            Key("∛", KeyStyle.Function, { onKey(CalculatorKey.Unary(UnaryOperation.CUBE_ROOT)) })
+            Key("³√", KeyStyle.Function, { onKey(CalculatorKey.Unary(UnaryOperation.CUBE_ROOT)) })
             Key("π", KeyStyle.Function, { onKey(CalculatorKey.Pi) })
             Key("rnd", KeyStyle.Function, { onKey(CalculatorKey.Random) })
         }
