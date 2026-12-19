@@ -151,7 +151,9 @@ the vibration icon in the display.
 - History open: vertical swipe on the display or tap the centre arrow.
 - History close: vertical swipe on the history header or tap the top arrow.
 - Display and expression text auto-size to stay readable on narrow phones.
-- Light and dark palettes are supplied by `CalculatorTheme`.
+- Light and dark palettes are supplied by `CalculatorTheme` and use the
+  SOJO.se tokens: paper `#F6F3EE`, ink `#0C1524`, gold `#E9B44C` and the
+  light accent `#F7D390`.
 
 ## Platform integration
 
