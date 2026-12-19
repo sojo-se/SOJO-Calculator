@@ -26,10 +26,14 @@ Installable packages are published on the
 
 | Platform | Package |
 | --- | --- |
-| Android 7.0+ | `Miniräknare-<version>.apk` – signed release APK, label Miniräknare / Calculator |
-| Windows 10/11 | `Miniräknare-<version>.msi` – installer, or `Miniräknare-<version>-windows-x64.zip` – portable |
-| macOS (Intel x86_64) | `Miniräknare-<version>.dmg` – needs Rosetta 2 on Apple Silicon |
+| Android 7.0+ | `Miniraknare-<version>.apk` – signed release APK, label Miniräknare / Calculator |
+| Windows 10/11 | `Miniraknare-<version>.msi` – installer, or `Miniraknare-<version>-windows-x64.zip` – portable |
+| macOS (Intel x86_64) | `Miniraknare-<version>.dmg` – needs Rosetta 2 on Apple Silicon |
 | Linux x86_64 | `miniraknare_<version>_amd64.deb` – Debian/Ubuntu package |
+
+GitHub release assets use ASCII file names (`Miniraknare-…`); the installed
+app, installer and launcher labels are spelled **Miniräknare** (English:
+**Calculator**).
 
 Android asks you to allow installs from unknown sources. The MSI is not
 code-signed, so Windows SmartScreen may warn before running it, and the macOS
