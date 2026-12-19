@@ -2,34 +2,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FAFAFA"/>
-      <stop offset="1" stop-color="#EAEAEA"/>
+      <stop offset="0" stop-color="#0C1524"/>
+      <stop offset="1" stop-color="#080E18"/>
     </linearGradient>
   </defs>
 
+  <!-- SOJO ink tile -->
   <rect width="1024" height="1024" fill="url(#bg)"/>
 
   <!-- Soft shadow -->
-  <rect x="198" y="146" width="644" height="764" rx="93" fill="#000000" opacity="0.12"/>
+  <rect x="198" y="146" width="644" height="764" rx="93" fill="#000000" opacity="0.35"/>
 
-  <!-- Calculator body -->
-  <rect x="190" y="130" width="644" height="764" rx="93" fill="#16171A" stroke="#2A2E35" stroke-width="3"/>
+  <!-- Calculator body: SOJO paper -->
+  <rect x="190" y="130" width="644" height="764" rx="93" fill="#F6F3EE" stroke="#E2DCD2" stroke-width="3"/>
 
   <!-- Display -->
-  <rect x="247.96" y="191.12" width="528.08" height="191" rx="45.08" fill="#0A0B0D"/>
+  <rect x="247.96" y="191.12" width="528.08" height="191" rx="45.08" fill="#0C1524"/>
   <text x="744.36" y="286.62" text-anchor="end" dominant-baseline="central"
-        font-family="Segoe UI, Arial, sans-serif" font-size="152.8" fill="#FFFFFF">0</text>
+        font-family="Segoe UI, Arial, sans-serif" font-size="152.8" fill="#F6F3EE">0</text>
 
-  <!-- Function keys -->
-  <g fill="#B8B8B8">
+  <!-- Function keys: light SOJO accent -->
+  <g fill="#F7D390">
     <rect x="254.40" y="416.50" width="107.55" height="82.84" rx="16.57"/>
     <rect x="390.28" y="416.50" width="107.55" height="82.84" rx="16.57"/>
     <rect x="526.17" y="416.50" width="107.55" height="82.84" rx="16.57"/>
     <rect x="662.05" y="416.50" width="107.55" height="82.84" rx="16.57"/>
   </g>
 
-  <!-- Number and operator keys -->
-  <g fill="#3F4B5E">
+  <!-- Number keys -->
+  <g fill="#2A3A50">
     <rect x="254.40" y="527.68" width="107.55" height="82.84" rx="16.57"/>
     <rect x="390.28" y="527.68" width="107.55" height="82.84" rx="16.57"/>
     <rect x="526.17" y="527.68" width="107.55" height="82.84" rx="16.57"/>
@@ -40,11 +41,13 @@
     <rect x="390.28" y="750.04" width="107.55" height="82.84" rx="16.57"/>
   </g>
 
-  <g fill="#23272E">
+  <!-- Operator keys: SOJO ink -->
+  <g fill="#0C1524">
     <rect x="662.05" y="527.68" width="107.55" height="82.84" rx="16.57"/>
     <rect x="662.05" y="638.86" width="107.55" height="82.84" rx="16.57"/>
   </g>
 
+  <!-- Clear and equals: red and SOJO gold -->
   <rect x="526.17" y="750.04" width="107.55" height="82.84" rx="16.57" fill="#C62828"/>
-  <rect x="662.05" y="750.04" width="107.55" height="82.84" rx="16.57" fill="#1B7A36"/>
+  <rect x="662.05" y="750.04" width="107.55" height="82.84" rx="16.57" fill="#E9B44C"/>
 </svg>

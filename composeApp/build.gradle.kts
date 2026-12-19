@@ -97,8 +97,8 @@ android {
         applicationId = "se.sojo.calculator"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     packaging {
@@ -132,10 +132,10 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "SOJO-Calculator"
-            packageVersion = "1.0.0"
-            description = "SOJO Calculator"
-            vendor = "SOJO"
+            packageName = "Miniräknare"
+            packageVersion = "1.0.1"
+            description = "Miniräknare – av SOJO.se"
+            vendor = "SOJO.se"
 
             // Platform icon files live in ../icons and are used for packaged
             // desktop builds.
@@ -148,10 +148,12 @@ compose.desktop {
             }
             macOS {
                 iconFile.set(project.file("../icons/app.icns"))
-                dockName = "SOJO Calculator"
+                dockName = "Miniräknare – av SOJO.se"
             }
             linux {
                 iconFile.set(project.file("../icons/app.png"))
+                // Debian package names must stay lowercase ASCII.
+                packageName = "miniraknare"
                 debMaintainer = "SOJO.se"
                 menuGroup = "SOJO.se"
                 shortcut = true

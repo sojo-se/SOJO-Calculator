@@ -49,17 +49,17 @@ function Draw-Calculator {
 
     if ($WithShadow) {
         $shadowPath = New-RoundedRectPath ($BodyX + 8 * $scale) ($BodyY + 16 * $scale) $BodyW $BodyH $bodyRadius
-        $shadowBrush = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(30, 0, 0, 0))
+        $shadowBrush = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(90, 0, 0, 0))
         $Graphics.FillPath($shadowBrush, $shadowPath)
         $shadowBrush.Dispose()
         $shadowPath.Dispose()
     }
 
-    $bodyBrush = New-SolidBrush "#16171A"
+    $bodyBrush = New-SolidBrush "#F6F3EE"
     $Graphics.FillPath($bodyBrush, $bodyPath)
     $bodyBrush.Dispose()
 
-    $borderPen = [System.Drawing.Pen]::new([System.Drawing.Color]::FromArgb(255, 42, 46, 53), [single](3 * $scale))
+    $borderPen = [System.Drawing.Pen]::new([System.Drawing.Color]::FromArgb(255, 226, 220, 210), [single](3 * $scale))
     $Graphics.DrawPath($borderPen, $bodyPath)
     $borderPen.Dispose()
     $bodyPath.Dispose()
@@ -69,14 +69,14 @@ function Draw-Calculator {
     $displayW = [single]($BodyW * 0.82)
     $displayH = [single]($BodyH * 0.25)
     $displayPath = New-RoundedRectPath $displayX $displayY $displayW $displayH ([single]($BodyW * 0.07))
-    $displayBrush = New-SolidBrush "#0A0B0D"
+    $displayBrush = New-SolidBrush "#0C1524"
     $Graphics.FillPath($displayBrush, $displayPath)
     $displayBrush.Dispose()
     $displayPath.Dispose()
 
     $fontSize = [single]($displayH * 0.80)
     $font = [System.Drawing.Font]::new("Segoe UI", $fontSize, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
-    $textBrush = New-SolidBrush "#FFFFFF"
+    $textBrush = New-SolidBrush "#F6F3EE"
     $format = New-Object System.Drawing.StringFormat
     $format.Alignment = [System.Drawing.StringAlignment]::Far
     $format.LineAlignment = [System.Drawing.StringAlignment]::Center
@@ -101,11 +101,11 @@ function Draw-Calculator {
     $keyH = [single](($keypadHeight - 3 * $gap) / 4.0)
     $keyRadius = [single]([Math]::Min($keyW, $keyH) * 0.20)
 
-    $functionBrush = New-SolidBrush "#B8B8B8"
-    $numberBrush = New-SolidBrush "#3F4B5E"
-    $operatorBrush = New-SolidBrush "#23272E"
+    $functionBrush = New-SolidBrush "#F7D390"
+    $numberBrush = New-SolidBrush "#2A3A50"
+    $operatorBrush = New-SolidBrush "#0C1524"
     $deleteBrush = New-SolidBrush "#C62828"
-    $equalsBrush = New-SolidBrush "#1B7A36"
+    $equalsBrush = New-SolidBrush "#E9B44C"
 
     for ($row = 0; $row -lt 4; $row++) {
         for ($col = 0; $col -lt 4; $col++) {
@@ -162,8 +162,8 @@ function New-IconBitmap {
         $backgroundBrush = [System.Drawing.Drawing2D.LinearGradientBrush]::new(
             [System.Drawing.Point]::new(0, 0),
             [System.Drawing.Point]::new(0, $Size),
-            [System.Drawing.ColorTranslator]::FromHtml("#FAFAFA"),
-            [System.Drawing.ColorTranslator]::FromHtml("#EAEAEA")
+            [System.Drawing.ColorTranslator]::FromHtml("#0C1524"),
+            [System.Drawing.ColorTranslator]::FromHtml("#080E18")
         )
         $graphics.FillRectangle($backgroundBrush, 0, 0, $Size, $Size)
         $backgroundBrush.Dispose()

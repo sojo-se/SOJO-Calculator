@@ -1,13 +1,13 @@
-# Snabbguide – SOJO Calculator
+# Snabbguide – Miniräknare
 
 En enkel guide till feedbackknappen och historiken. Resten fungerar som en
 vanlig miniräknare.
 
-> PDF-version: [SOJO Calculator – Snabbguide](USER_GUIDE.pdf)
+> PDF-version: [Miniräknare – Snabbguide](USER_GUIDE.pdf)
 
 ## Feedback – vibration eller ljud
 
-Feedbackknappen sitter **uppe till höger i den svarta displayen** och ser ut som
+Feedbackknappen sitter **uppe till höger i den mörka displayen** och ser ut som
 en liten vibrerande telefon.
 
 - **Ikon utan snedstreck:** feedback är på
