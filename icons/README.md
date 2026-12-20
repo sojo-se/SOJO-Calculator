@@ -1,4 +1,4 @@
-# Miniräknare icons
+# Calculator icons
 
 - `app.svg` – editable master artwork.
 - `app.png` – 1024 px opaque icon used for iOS, web and desktop packaging.

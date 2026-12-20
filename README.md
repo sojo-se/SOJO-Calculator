@@ -1,8 +1,6 @@
 # SOJO Calculator
 
-Published as **Calculator – by SOJO.se**. Swedish-language devices show
-**Miniräknare – av SOJO.se** (launcher label **Miniräknare**); the default
-launcher label is **Calculator**.
+Published as **Calculator – by SOJO.se**. The launcher label is **Calculator**.
 
 A Kotlin Multiplatform calculator for Android, iOS, JVM desktop, JavaScript and
 WebAssembly. All arithmetic uses the pure-Kotlin
@@ -26,13 +24,10 @@ Installable packages are published on the
 
 | Platform | Package |
 | --- | --- |
-| Android 7.0+ | `Calculator-<version>.apk` – signed release APK, label Calculator / Miniräknare |
+| Android 7.0+ | `Calculator-<version>.apk` – signed release APK, label Calculator |
 | Windows 10/11 | `Calculator-<version>.msi` – installer, or `Calculator-<version>-windows-x64.zip` – portable |
 | macOS (Intel x86_64) | `Calculator-<version>.dmg` – needs Rosetta 2 on Apple Silicon |
 | Linux x86_64 | `sojo-calculator_<version>_amd64.deb` – Debian/Ubuntu package |
-
-On Android, Swedish-language devices show the label **Miniräknare**; all
-other locales show **Calculator**.
 
 Android asks you to allow installs from unknown sources. The MSI is not
 code-signed, so Windows SmartScreen may warn before running it, and the macOS

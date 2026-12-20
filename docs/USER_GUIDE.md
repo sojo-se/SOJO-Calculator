@@ -1,9 +1,9 @@
-# Snabbguide – Miniräknare
+# Snabbguide – Calculator
 
 En enkel guide till feedbackknappen och historiken. Resten fungerar som en
 vanlig miniräknare.
 
-> PDF-version: [Miniräknare – Snabbguide](USER_GUIDE.pdf)
+> PDF-version: [Calculator – Snabbguide](USER_GUIDE.pdf)
 
 ## Feedback – vibration eller ljud
 
