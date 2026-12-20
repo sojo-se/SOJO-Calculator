@@ -2,6 +2,8 @@ package se.sojo.calculator
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import java.io.File
+import java.util.Properties
 import java.util.prefs.Preferences
 import javax.sound.sampled.AudioFormat
 import javax.sound.sampled.AudioSystem
@@ -28,13 +30,36 @@ actual fun rememberKeyFeedback(): KeyFeedback = remember {
 actual fun rememberSettingsStore(): SettingsStore = remember { DesktopSettingsStore() }
 
 private class DesktopSettingsStore : SettingsStore {
-    private val preferences = Preferences.userRoot().node("se/sojo/calculator")
+    private val file = File(DesktopDirs.configDir, "settings.properties")
+    private val legacyPreferences = Preferences.userRoot().node("se/sojo/calculator")
 
-    override fun isKeyFeedbackEnabled(): Boolean =
-        preferences.getBoolean(KEY_FEEDBACK_STORAGE_KEY, true)
+    private fun readSettings(): Properties = Properties().apply {
+        runCatching {
+            if (file.isFile) file.inputStream().use { load(it) }
+        }
+    }
+
+    override fun isKeyFeedbackEnabled(): Boolean {
+        readSettings().getProperty(KEY_FEEDBACK_STORAGE_KEY)
+            ?.toBooleanStrictOrNull()
+            ?.let { return it }
+        val legacy = runCatching {
+            legacyPreferences.get(KEY_FEEDBACK_STORAGE_KEY, null)
+        }.getOrNull()
+        return legacy?.toBooleanStrictOrNull() ?: true
+    }
 
     override fun setKeyFeedbackEnabled(enabled: Boolean) {
-        preferences.putBoolean(KEY_FEEDBACK_STORAGE_KEY, enabled)
+        try {
+            val settings = readSettings()
+            settings.setProperty(KEY_FEEDBACK_STORAGE_KEY, enabled.toString())
+            file.parentFile?.mkdirs()
+            file.outputStream().use { settings.store(it, "SOJO Calculator settings") }
+            // Drop the old Java Preferences entry once the file holds the value.
+            runCatching { legacyPreferences.removeNode() }
+        } catch (_: Exception) {
+            // A failed preference write must not break the calculator.
+        }
     }
 }
 

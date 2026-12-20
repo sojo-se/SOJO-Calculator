@@ -177,8 +177,14 @@ the vibration icon in the display.
 
 - `Main.kt` creates one undecorated window with an integrated title bar.
 - `WindowDraggableArea` provides native-feeling window dragging.
-- History is stored in `~/.sojo-calculator/history.txt`.
-- The feedback preference is stored in Java Preferences.
+- `DesktopDirs.jvm.kt` resolves the per-user data folder under a shared
+  `SOJO.se` vendor directory: `%LOCALAPPDATA%\SOJO.se\Calculator\` on Windows,
+  `~/Library/Application Support/SOJO.se/Calculator/` on macOS, and
+  `~/.local/share/sojo.se/calculator/` plus `~/.config/sojo.se/calculator/` on
+  Linux.
+- History is stored in `history.txt` and settings in `settings.properties`
+  inside that folder. Legacy `~/.sojo-calculator/` history and Java Preferences
+  are read once and migrated.
 - Packaged desktop icons are configured in `composeApp/build.gradle.kts`.
 
 ### Web

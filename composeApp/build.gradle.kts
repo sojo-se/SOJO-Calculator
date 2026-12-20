@@ -155,7 +155,8 @@ compose.desktop {
                 // Debian package names must stay lowercase ASCII.
                 packageName = "sojo-calculator"
                 debMaintainer = "SOJO.se"
-                menuGroup = "SOJO.se"
+                // Freedesktop menu categories (Main;Additional) for the .desktop entry.
+                menuGroup = "Utility;Calculator"
                 shortcut = true
             }
         }

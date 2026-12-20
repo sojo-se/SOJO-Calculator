@@ -114,8 +114,16 @@ Clicking an entry recalls its result without removing the entry from history.
 
 Memory is still session-only. History and the key-feedback setting are stored in
 platform-local storage: SharedPreferences on Android, `NSUserDefaults` on iOS,
-desktop preferences/a file under `~/.sojo-calculator/`, and `localStorage` on
-JS/WasmJS.
+`localStorage` on JS/WasmJS, and for the desktop in a shared `SOJO.se` data
+folder per platform:
+
+- Windows: `%LOCALAPPDATA%\SOJO.se\Calculator\`
+- macOS: `~/Library/Application Support/SOJO.se/Calculator/`
+- Linux: `~/.local/share/sojo.se/calculator/` (history) and
+  `~/.config/sojo.se/calculator/` (settings)
+
+Earlier desktop builds stored history in `~/.sojo-calculator/history.txt` and
+the feedback setting in Java Preferences; both are read once and migrated.
 
 ## Toolchain
 
