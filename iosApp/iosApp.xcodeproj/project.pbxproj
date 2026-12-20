@@ -15,7 +15,7 @@
 /* Begin PBXFileReference section */
 		1A0000000000000000000011 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
 		1A0000000000000000000012 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		1A0000000000000000000013 /* Miniräknare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Miniräknare.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A0000000000000000000013 /* Calculator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Calculator.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A0000000000000000000014 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1A0000000000000000000015 /* Config.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		1A0000000000000000000016 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -64,7 +64,7 @@
 		1A0000000000000000000033 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				1A0000000000000000000013 /* Miniräknare.app */,
+				1A0000000000000000000013 /* Calculator.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -94,7 +94,7 @@
 			);
 			name = iosApp;
 			productName = iosApp;
-			productReference = 1A0000000000000000000013 /* Miniräknare.app */;
+			productReference = 1A0000000000000000000013 /* Calculator.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

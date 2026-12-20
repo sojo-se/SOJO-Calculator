@@ -60,7 +60,7 @@ fun main() = application {
 
     Window(
         onCloseRequest = closeApplication,
-        title = "Miniräknare – av SOJO.se",
+        title = "Calculator – by SOJO.se",
         state = windowState,
         undecorated = true,
         resizable = true,
@@ -104,7 +104,7 @@ private fun DesktopTitleBar(onClose: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Miniräknare – av SOJO.se",
+            text = "Calculator – by SOJO.se",
             color = MaterialTheme.colorScheme.onBackground,
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,

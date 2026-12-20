@@ -132,9 +132,9 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "Miniräknare"
+            packageName = "Calculator"
             packageVersion = "1.0.1"
-            description = "Miniräknare – av SOJO.se"
+            description = "Calculator – by SOJO.se"
             vendor = "SOJO.se"
 
             // Platform icon files live in ../icons and are used for packaged
@@ -148,12 +148,12 @@ compose.desktop {
             }
             macOS {
                 iconFile.set(project.file("../icons/app.icns"))
-                dockName = "Miniräknare – av SOJO.se"
+                dockName = "Calculator – by SOJO.se"
             }
             linux {
                 iconFile.set(project.file("../icons/app.png"))
                 // Debian package names must stay lowercase ASCII.
-                packageName = "miniraknare"
+                packageName = "sojo-calculator"
                 debMaintainer = "SOJO.se"
                 menuGroup = "SOJO.se"
                 shortcut = true
