@@ -22,6 +22,7 @@ iosApp/iosApp.xcodeproj/project.xcworkspace/xcuserdata/
 bundles/
 # Local build output kept out of git
 /builds/
+/composeApp/release/
 
 # Local session/handover notes, not part of the published project
 /SESSION_NOTES.md
