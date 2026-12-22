@@ -13,9 +13,10 @@ Android, iOS and the web targets.
 
 **Try it in the browser:** <https://sojo-se.github.io/SOJO-Calculator/>
 
-The web demo is the WasmJS build, published to GitHub Pages by the
-[Web demo](.github/workflows/pages.yml) workflow. Browsers without WasmGC are
-redirected to the JavaScript build at `/js/`.
+The web demo is the JavaScript build, published to GitHub Pages by the
+[Web demo](.github/workflows/pages.yml) workflow. It runs in every browser,
+including Safari versions without stable WasmGC support. The WasmJS target can
+still be built locally with `:composeApp:wasmJsBrowserDevelopmentRun`.
 
 ## Download
 
