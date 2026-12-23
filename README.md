@@ -37,7 +37,9 @@ app is not notarized, so Gatekeeper asks for confirmation the first time.
 Other platforms can be built from source with `:composeApp:packageDmg`,
 `:composeApp:packageDeb`, `:composeApp:packageRpm`, `:composeApp:packageMsi`
 or `:composeApp:createDistributable` (portable app folder; archive it as
-`.tar.gz` on Linux or `.zip` on Windows).
+`.tar.gz` on Linux or `.zip` on Windows). See the
+[Linux release guide](docs/LINUX_RELEASE.md) for the Ubuntu prerequisites,
+commands and publishing steps.
 
 ## Screenshots
 
@@ -58,6 +60,7 @@ or `:composeApp:createDistributable` (portable app folder; archive it as
 ## Documentation
 
 - [Architecture and platform notes](docs/ARCHITECTURE.md)
+- [Linux release guide](docs/LINUX_RELEASE.md)
 
 | Diagram | Read | Edit | Open in the browser |
 | :--- | :--- | :--- | :--- |
@@ -317,6 +320,7 @@ SOJOCalculator/
 │       └── wasmJsMain/
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── LINUX_RELEASE.md
 │   ├── USER_GUIDE.md
 │   ├── diagrams/
 │   └── screenshots/
