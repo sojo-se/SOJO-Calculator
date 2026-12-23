@@ -28,7 +28,9 @@ Installable packages are published on the
 | Android 7.0+ | `Calculator-<version>.apk` – signed release APK, label Calculator |
 | Windows 10/11 | `Calculator-<version>.msi` – installer, or `Calculator-<version>-windows-x64.zip` – portable |
 | macOS (Intel x86_64) | `Calculator-<version>.dmg` – needs Rosetta 2 on Apple Silicon |
-| Linux x86_64 | `sojo-calculator_<version>_amd64.deb` – Debian/Ubuntu package, or `sojo-calculator-<version>-1.x86_64.rpm` – Fedora/RHEL/openSUSE package |
+| Linux x86_64 (Debian/Ubuntu) | `sojo-calculator_<version>_amd64.deb` – Debian/Ubuntu package |
+| Linux x86_64 (Fedora/RHEL/openSUSE) | `sojo-calculator-<version>-1.x86_64.rpm` – RPM package |
+| Linux x86_64 (portable) | `Calculator-<version>-linux-x64.tar.gz` – extract and run `Calculator/bin/Calculator` |
 
 Android asks you to allow installs from unknown sources. The MSI is not
 code-signed, so Windows SmartScreen may warn before running it, and the macOS
