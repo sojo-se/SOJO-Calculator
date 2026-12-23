@@ -131,7 +131,7 @@ compose.desktop {
         mainClass = "se.sojo.calculator.MainKt"
 
         nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
+            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "Calculator"
             packageVersion = "1.0.3"
             description = "Calculator – by SOJO.se"
@@ -152,11 +152,13 @@ compose.desktop {
             }
             linux {
                 iconFile.set(project.file("../icons/app.png"))
-                // Debian package names must stay lowercase ASCII.
+                // Debian/RPM package names must stay lowercase ASCII.
                 packageName = "sojo-calculator"
                 debMaintainer = "SOJO.se"
                 // Freedesktop menu categories (Main;Additional) for the .desktop entry.
                 menuGroup = "Utility;Calculator"
+                // Required by rpmbuild when building packageRpm on Linux.
+                rpmLicenseType = "MIT"
                 shortcut = true
             }
         }
