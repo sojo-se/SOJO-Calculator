@@ -1,7 +1,7 @@
 # Snabbguide – Calculator
 
-En enkel guide till feedbackknappen och historiken. Resten fungerar som en
-vanlig miniräknare.
+En enkel guide till feedbackknappen, historiken och tangentbordsgenvägarna.
+Resten fungerar som en vanlig miniräknare.
 
 > PDF-version: [Calculator – Snabbguide](USER_GUIDE.pdf)
 

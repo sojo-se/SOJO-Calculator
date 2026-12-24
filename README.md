@@ -56,6 +56,9 @@ commands and publishing steps.
 - **History:** tap the centre arrow or swipe on the display to open it. Select a
   row to close history and continue from its result. The row trash icon deletes
   that entry; the header trash icon clears all history.
+- **Keyboard (desktop and web):** every key and function has a physical
+  keyboard shortcut, including memory and history navigation; see
+  [Keyboard shortcuts](#keyboard-shortcuts).
 - **Detailed guide (Swedish):** [Markdown](docs/USER_GUIDE.md) ·
   [PDF](docs/USER_GUIDE.pdf)
 

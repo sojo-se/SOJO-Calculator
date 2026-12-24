@@ -97,8 +97,8 @@ android {
         applicationId = "se.sojo.calculator"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
     }
 
     packaging {
@@ -133,7 +133,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "Calculator"
-            packageVersion = "1.0.3"
+            packageVersion = "1.0.4"
             description = "Calculator – by SOJO.se"
             vendor = "SOJO.se"
 
