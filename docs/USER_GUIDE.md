@@ -72,6 +72,38 @@ under tiden du räknar men läggs inte till som egna historikposter.
 | `^`, `mod` | Potens och modulo |
 | `π`, `rnd` | Pi och slumpvärde |
 
+## Tangentbord (desktop och webb)
+
+På desktop och i webbversionen fungerar alla knappar och funktioner även med
+fysiskt tangentbord. Webbversionen fokuserar räknaren automatiskt när sidan
+öppnas.
+
+| Funktion | Tangenter |
+| --- | --- |
+| Siffror | `0`–`9` (vanliga eller numeriska tangentbordet) |
+| Decimalkomma/decimalpunkt | `.` eller `,` |
+| Plus, minus, gånger, delat med | `+`, `-`, `*` (eller `x`), `/` |
+| Lika med | `Enter`, numeriska `=` eller `=` |
+| Upphöjt (`^`) | `^` eller `e` |
+| Kvadrat (`x²`), kub (`x³`) | `q`, `c` |
+| Roten ur (`√`), tredje roten ur (`³√`) | `s`, `Shift+S` |
+| `1/x`, `mod`, `%` | `i`, `d`, `%` |
+| `π`, `rnd` | `p`, `r` |
+| Byt tecken (`+/−`) | `n` eller `F9` |
+| `DEL` | `Backspace` |
+| `CE/C` | `Escape` eller `Delete` |
+| Minne `MC`, `MR`, `MS`, `M+`, `M−` | `m` och sedan `c`, `r`, `s`, `+`, `-` (inom två sekunder) |
+| Feedback av/på | `f` |
+| Öppna/stäng historiken | `h` |
+| Historik: flytta markeringen | `↑` / `↓` |
+| Historik: hämta markerad post | `Enter` |
+| Historik: ta bort markerad post | `Delete` eller `Backspace` |
+| Historik: rensa hela historiken | `Shift+Delete` |
+| Historik: stäng | `Escape` eller `h` |
+
+Ctrl/Cmd/Alt-kombinationer lämnas till operativsystemet och webbläsaren. Den
+markerade historikposten visas med en ljusare bakgrund.
+
 ## Bilder
 
 <img src="screenshots/calculator-light.png" width="260" alt="Räknaren i ljust läge">

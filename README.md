@@ -97,6 +97,8 @@ repository.
 - History records unary operations and `π`/`rnd` immediately. Binary chains are
   stored as one complete expression when `=` is pressed.
 - History is persisted locally and restored on the next app launch.
+- The desktop app and the web demo accept a physical keyboard for every key and
+  history action; see [Keyboard shortcuts](#keyboard-shortcuts).
 
 The percent key is context-aware and evaluates immediately:
 `200 − 10%` gives `180` without pressing `=`.
@@ -127,6 +129,38 @@ folder per platform:
 
 Earlier desktop builds stored history in `~/.sojo-calculator/history.txt` and
 the feedback setting in Java Preferences; both are read once and migrated.
+
+## Keyboard shortcuts
+
+The desktop app and the web demo support a physical keyboard for every
+calculator key and history action. The web page focuses the Compose canvas
+automatically; pressing any key after switching tabs or windows resumes control.
+
+| Action | Keys |
+| --- | --- |
+| Digits | `0`–`9` (top row or numeric keypad) |
+| Decimal separator | `.` or `,` |
+| Add, subtract, multiply, divide | `+`, `-`, `*` (or `x`), `/` |
+| Equals | `Enter`, numeric keypad `=` or `=` |
+| Power (`^`) | `^` or `e` |
+| Square (`x²`), cube (`x³`) | `q`, `c` |
+| Square root (`√`), cube root (`³√`) | `s`, `Shift+S` |
+| Reciprocal (`1/x`), modulo (`mod`), percent (`%`) | `i`, `d`, `%` |
+| Pi (`π`), random (`rnd`) | `p`, `r` |
+| Toggle sign (`+/−`) | `n` or `F9` |
+| `DEL` (delete last character) | `Backspace` |
+| `CE/C` (clear entry, press again to clear all) | `Escape` or `Delete` |
+| Memory `MC`, `MR`, `MS`, `M+`, `M−` | `m` then `c`, `r`, `s`, `+`, `-` (within two seconds) |
+| Feedback on/off | `f` |
+| Open/close history | `h` |
+| History: move selection | `↑` / `↓` |
+| History: recall the selected entry | `Enter` |
+| History: delete the selected entry | `Delete` or `Backspace` |
+| History: clear all history | `Shift+Delete` |
+| History: close | `Escape` or `h` |
+
+Ctrl/Cmd/Alt combinations are left to the operating system and the browser. The
+selected history row is highlighted so keyboard navigation is visible.
 
 ## Toolchain
 

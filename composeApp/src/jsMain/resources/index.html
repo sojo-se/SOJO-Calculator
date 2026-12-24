@@ -68,5 +68,25 @@
 <body>
 <div id="composeApp"></div>
 <script src="composeApp.js"></script>
+<script>
+    // The Compose canvas lives in a shadow root. Give it DOM focus so physical
+    // keyboard shortcuts work as soon as the page opens.
+    (function () {
+        function focusCanvas() {
+            var host = document.getElementById("composeApp");
+            var canvas = host && host.shadowRoot && host.shadowRoot.querySelector("canvas");
+            if (canvas) canvas.focus({ preventScroll: true });
+            return canvas;
+        }
+        function focusWhenReady(attempts) {
+            if (focusCanvas() || attempts <= 0) return;
+            setTimeout(function () { focusWhenReady(attempts - 1); }, 100);
+        }
+        window.addEventListener("load", function () { focusWhenReady(50); });
+        document.addEventListener("pointerdown", function () {
+            setTimeout(focusCanvas, 0);
+        });
+    })();
+</script>
 </body>
 </html>

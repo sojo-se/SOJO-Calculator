@@ -154,6 +154,9 @@ the vibration icon in the display.
 - Light and dark palettes are supplied by `CalculatorTheme` and use the
   SOJO.se tokens: paper `#F6F3EE`, ink `#0C1524`, gold `#E9B44C` and the
   light accent `#F7D390`.
+- Physical keyboard shortcuts are mapped in `KeyboardShortcuts.kt` and handled
+  by `CalculatorApp` in `App.kt`; the web `index.html` focuses the Compose
+  canvas so key input works without clicking first.
 
 ## Platform integration
 

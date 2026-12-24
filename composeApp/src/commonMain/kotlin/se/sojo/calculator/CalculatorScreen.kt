@@ -19,7 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
@@ -27,9 +28,11 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -42,7 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
 
-private sealed interface CalculatorKey {
+internal sealed interface CalculatorKey {
     data class Digit(val value: Char) : CalculatorKey
     data object Decimal : CalculatorKey
     data object ToggleSign : CalculatorKey
@@ -56,12 +59,35 @@ private sealed interface CalculatorKey {
     data class Memory(val value: MemoryKey) : CalculatorKey
 }
 
-private enum class MemoryKey {
+internal enum class MemoryKey {
     CLEAR,
     RECALL,
     STORE,
     ADD,
     SUBTRACT,
+}
+
+/** Applies one calculator key action to the engine. */
+internal fun CalculatorEngine.applyKey(key: CalculatorKey) {
+    when (key) {
+        is CalculatorKey.Digit -> inputDigit(key.value)
+        CalculatorKey.Decimal -> inputDecimalSeparator()
+        CalculatorKey.ToggleSign -> toggleSign()
+        is CalculatorKey.OperatorKey -> setOperator(key.value)
+        CalculatorKey.Equals -> equals()
+        CalculatorKey.Backspace -> backspace()
+        CalculatorKey.Clear -> clearEntryOrAll()
+        is CalculatorKey.Unary -> applyUnary(key.value)
+        CalculatorKey.Pi -> inputPi()
+        CalculatorKey.Random -> inputRandom()
+        is CalculatorKey.Memory -> when (key.value) {
+            MemoryKey.CLEAR -> memoryClear()
+            MemoryKey.RECALL -> memoryRecall()
+            MemoryKey.STORE -> memoryStore()
+            MemoryKey.ADD -> memoryAdd()
+            MemoryKey.SUBTRACT -> memorySubtract()
+        }
+    }
 }
 
 /**
@@ -72,10 +98,9 @@ private enum class MemoryKey {
  */
 @Composable
 internal fun CalculatorView(
-    engine: CalculatorEngine,
     state: CalculatorState,
     region: RegionalSettings,
-    onStateChanged: () -> Unit,
+    onKey: (CalculatorKey) -> Unit,
     onOpenHistory: () -> Unit,
     onFeedback: () -> Unit,
     feedbackEnabled: Boolean,
@@ -83,30 +108,6 @@ internal fun CalculatorView(
     onToggleFeedback: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val onKey: (CalculatorKey) -> Unit = { key ->
-        onFeedback()
-        when (key) {
-            is CalculatorKey.Digit -> engine.inputDigit(key.value)
-            CalculatorKey.Decimal -> engine.inputDecimalSeparator()
-            CalculatorKey.ToggleSign -> engine.toggleSign()
-            is CalculatorKey.OperatorKey -> engine.setOperator(key.value)
-            CalculatorKey.Equals -> engine.equals()
-            CalculatorKey.Backspace -> engine.backspace()
-            CalculatorKey.Clear -> engine.clearEntryOrAll()
-            is CalculatorKey.Unary -> engine.applyUnary(key.value)
-            CalculatorKey.Pi -> engine.inputPi()
-            CalculatorKey.Random -> engine.inputRandom()
-            is CalculatorKey.Memory -> when (key.value) {
-                MemoryKey.CLEAR -> engine.memoryClear()
-                MemoryKey.RECALL -> engine.memoryRecall()
-                MemoryKey.STORE -> engine.memoryStore()
-                MemoryKey.ADD -> engine.memoryAdd()
-                MemoryKey.SUBTRACT -> engine.memorySubtract()
-            }
-        }
-        onStateChanged()
-    }
-
     BoxWithConstraints(modifier = modifier) {
         val landscape = maxWidth > maxHeight
 
@@ -507,6 +508,7 @@ private enum class KeyStyle {
 @Composable
 internal fun HistoryView(
     state: CalculatorState,
+    selectedIndex: Int,
     onBack: () -> Unit,
     onClear: () -> Unit,
     onDelete: (Long) -> Unit,
@@ -515,6 +517,12 @@ internal fun HistoryView(
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalCalculatorPalette.current
+    val listState = rememberLazyListState()
+    LaunchedEffect(selectedIndex, state.history.size) {
+        if (selectedIndex in state.history.indices) {
+            listState.animateScrollToItem(selectedIndex)
+        }
+    }
 
     Surface(
         modifier = modifier,
@@ -627,13 +635,15 @@ internal fun HistoryView(
                 }
             } else {
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f),
                 ) {
-                    items(state.history, key = { it.id }) { entry ->
+                    itemsIndexed(state.history, key = { _, entry -> entry.id }) { index, entry ->
                         HistoryRow(
                             entry = entry,
+                            selected = index == selectedIndex,
                             onDelete = { id ->
                                 onFeedback()
                                 onDelete(id)
@@ -658,6 +668,7 @@ internal fun HistoryView(
 @Composable
 private fun HistoryRow(
     entry: HistoryEntry,
+    selected: Boolean,
     onDelete: (Long) -> Unit,
     onSelect: (HistoryEntry) -> Unit,
 ) {
@@ -666,6 +677,9 @@ private fun HistoryRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .background(
+                if (selected) palette.displayContent.copy(alpha = 0.08f) else Color.Transparent,
+            )
             .padding(horizontal = 8.dp, vertical = 10.dp),
     ) {
         Box(
