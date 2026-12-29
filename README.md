@@ -18,6 +18,15 @@ The web demo is the JavaScript build, published to GitHub Pages by the
 including Safari versions without stable WasmGC support. The WasmJS target can
 still be built locally with `:composeApp:wasmJsBrowserDevelopmentRun`.
 
+The web build is also an installable **Progressive Web App** with offline
+support (`manifest.webmanifest`, `sw.js` and icons in the JS/WasmJS resource
+folders). In Chrome or Edge, use the install icon in the address bar or
+**Install app** in the browser menu; in Safari on iPhone/iPad, use **Share →
+Add to Home Screen**. The Pages workflow generates `precache-manifest.js` with
+all built files and stamps the service-worker cache version with the commit
+SHA, so each deployment refreshes the offline cache automatically. For a local
+build, bump `CACHE_VERSION` in `sw.js` when testing updates.
+
 ## Download
 
 Installable packages are published on the

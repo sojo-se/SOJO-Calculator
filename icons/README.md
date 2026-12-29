@@ -12,7 +12,7 @@ Generated platform assets:
 
 - Android: `composeApp/src/androidMain/res/mipmap-*` plus the adaptive icon in `mipmap-anydpi-v26`.
 - iOS: `iosApp/iosApp/Assets.xcassets/AppIcon.appiconset`.
-- Web: `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` and `icon-512.png` in the JS and WasmJS resource folders.
+- Web: `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `icon-maskable-512.png` in the JS and WasmJS resource folders. The maskable icon places the foreground artwork on an opaque `#0C1524` canvas with a safe-zone margin.
 - Desktop runtime window icon: `composeApp/src/desktopMain/resources/sojo-icon.png`.
 
 Regenerate the raster assets on Windows with:

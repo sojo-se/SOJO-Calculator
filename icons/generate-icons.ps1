@@ -224,6 +224,26 @@ function Resize-Png {
     $bitmap.Dispose()
 }
 
+function New-MaskablePng {
+    param([string]$SourcePath, [string]$DestinationPath, [int]$Size = 512)
+    $bitmap = [System.Drawing.Bitmap]::new($Size, $Size, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+    $graphics.CompositingMode = [System.Drawing.Drawing2D.CompositingMode]::SourceOver
+    $graphics.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+    $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+    $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+    $graphics.Clear([System.Drawing.ColorTranslator]::FromHtml("#0C1524"))
+    $source = [System.Drawing.Image]::FromFile($SourcePath)
+    $innerSize = [int]($Size * 0.9)
+    $offset = [int](($Size - $innerSize) / 2)
+    $graphics.DrawImage($source, [System.Drawing.Rectangle]::new($offset, $offset, $innerSize, $innerSize))
+    $graphics.Dispose()
+    $source.Dispose()
+    Save-Png -Bitmap $bitmap -Path $DestinationPath -Opaque $true
+    $bitmap.Dispose()
+}
+
 function Write-LittleEndianUInt32 {
     param([System.IO.BinaryWriter]$Writer, [uint32]$Value)
     $Writer.Write([byte]($Value -band 0xFF))
@@ -413,7 +433,9 @@ foreach ($web in $webResources) {
     Copy-Item (Join-Path $iconsDir "app.ico") (Join-Path $web "favicon.ico") -Force
     Resize-Png -SourcePath $fullPath -Size 32 -DestinationPath (Join-Path $web "favicon-32.png")
     Resize-Png -SourcePath $fullPath -Size 180 -DestinationPath (Join-Path $web "apple-touch-icon.png")
+    Resize-Png -SourcePath $fullPath -Size 192 -DestinationPath (Join-Path $web "icon-192.png")
     Resize-Png -SourcePath $fullPath -Size 512 -DestinationPath (Join-Path $web "icon-512.png")
+    New-MaskablePng -SourcePath $foregroundPath -DestinationPath (Join-Path $web "icon-maskable-512.png")
 }
 
 Write-Output "Icons generated in $iconsDir"

@@ -196,6 +196,12 @@ the vibration icon in the display.
 - `Intl.NumberFormat` supplies locale separators.
 - `localStorage` persists history and settings.
 - `navigator.vibrate` is used when available.
+- The web build is an installable PWA: `manifest.webmanifest` declares the
+  standalone display and 192/512/maskable icons, and `sw.js` precaches the app
+  shell (plus the generated `precache-manifest.js` listing every build file) for
+  offline use. Navigations use network-first with a cached `index.html`
+  fallback; other same-scope assets use cache-first with a background refresh.
+  The Pages workflow stamps `CACHE_VERSION` with the commit SHA on every deploy.
 
 ## Dependencies
 
