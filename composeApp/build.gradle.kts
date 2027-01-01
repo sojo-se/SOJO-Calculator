@@ -149,6 +149,32 @@ compose.desktop {
             macOS {
                 iconFile.set(project.file("../icons/app.icns"))
                 dockName = "Calculator – by SOJO.se"
+                bundleID = "se.sojo.calculator"
+
+                // Signing and notarization are opt-in via environment variables so
+                // no certificate names or Apple credentials are stored in the repo.
+                val signingIdentity = providers.environmentVariable("CALCULATOR_MACOS_SIGNING_IDENTITY").orNull
+                signing {
+                    sign.set(!signingIdentity.isNullOrBlank())
+                    if (!signingIdentity.isNullOrBlank()) {
+                        identity.set(signingIdentity)
+                    }
+                }
+
+                val notarizationAppleId = providers.environmentVariable("CALCULATOR_NOTARIZATION_APPLE_ID").orNull
+                val notarizationPassword = providers.environmentVariable("CALCULATOR_NOTARIZATION_PASSWORD").orNull
+                val notarizationTeamId = providers.environmentVariable("CALCULATOR_NOTARIZATION_TEAM_ID").orNull
+                if (
+                    !notarizationAppleId.isNullOrBlank() &&
+                    !notarizationPassword.isNullOrBlank() &&
+                    !notarizationTeamId.isNullOrBlank()
+                ) {
+                    notarization {
+                        appleID.set(notarizationAppleId)
+                        password.set(notarizationPassword)
+                        teamID.set(notarizationTeamId)
+                    }
+                }
             }
             linux {
                 iconFile.set(project.file("../icons/app.png"))

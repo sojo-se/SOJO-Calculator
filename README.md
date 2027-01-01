@@ -42,15 +42,18 @@ Installable packages are published on the
 | Linux x86_64 (portable) | `Calculator-<version>-linux-x64.tar.gz` – extract and run `Calculator/bin/Calculator` |
 
 Android asks you to allow installs from unknown sources. The MSI is not
-code-signed, so Windows SmartScreen may warn before running it, and the macOS
-app is not notarized, so Gatekeeper asks for confirmation the first time.
+code-signed, so Windows SmartScreen may warn before running it. macOS packages
+should be signed with a Developer ID Application certificate and notarized;
+an unnotarized build triggers Gatekeeper.
 
 Other platforms can be built from source with `:composeApp:packageDmg`,
-`:composeApp:packageDeb`, `:composeApp:packageRpm`, `:composeApp:packageMsi`
-or `:composeApp:createDistributable` (portable app folder; archive it as
-`.tar.gz` on Linux or `.zip` on Windows). See the
-[Linux release guide](docs/LINUX_RELEASE.md) for the Ubuntu prerequisites,
-commands and publishing steps.
+`:composeApp:notarizeDmg`, `:composeApp:packageDeb`,
+`:composeApp:packageRpm`, `:composeApp:packageMsi` or
+`:composeApp:createDistributable` (portable app folder; archive it as
+`.tar.gz` on Linux, `.zip` on Windows or macOS). See the
+[Linux release guide](docs/LINUX_RELEASE.md) for the Ubuntu prerequisites and
+the [macOS and iOS release guide](docs/SIGNING.md) for Developer ID signing,
+notarization, the standalone `.app` bundle and App Store submission.
 
 ## Screenshots
 
@@ -327,7 +330,9 @@ For iOS, open `iosApp/iosApp.xcodeproj` in Xcode 15.2 or newer. Copy
 `TEAM_ID` there, and run the `iosApp` scheme. The local file is ignored by git,
 so the team ID is not committed. The Xcode build phase invokes
 `:composeApp:embedAndSignAppleFrameworkForXcode` through `bash ./gradlew`, so
-the wrapper does not need to be marked executable on Windows.
+the wrapper does not need to be marked executable on Windows. See the
+[macOS and iOS release guide](docs/SIGNING.md) for archiving and App Store
+Connect submission.
 
 ## Icons
 
