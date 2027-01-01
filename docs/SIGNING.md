@@ -63,11 +63,20 @@ Outputs:
 - DMG: `composeApp/build/compose/binaries/main/dmg/Calculator-<version>.dmg`
 - Standalone `.app`: `composeApp/build/compose/binaries/main/app/Calculator.app`
 
-Package the standalone `.app` as a zip using `ditto` so executable permissions
-and symlinks inside the bundle are preserved:
+The standalone `.app` is signed by `createDistributable` when the signing
+identity is set. Notarize it separately before zipping it for distribution,
+then staple the ticket to the app and package it with `ditto` so executable
+permissions and symlinks inside the bundle are preserved:
 
 ```bash
 cd composeApp/build/compose/binaries/main/app
+ditto -c -k --keepParent Calculator.app Calculator-notarize.zip
+xcrun notarytool submit Calculator-notarize.zip \
+  --apple-id "$CALCULATOR_NOTARIZATION_APPLE_ID" \
+  --team-id "$CALCULATOR_NOTARIZATION_TEAM_ID" \
+  --password "$CALCULATOR_NOTARIZATION_PASSWORD" --wait
+xcrun stapler staple Calculator.app
+rm Calculator-notarize.zip
 ditto -c -k --keepParent Calculator.app Calculator-<version>-macos-x64.zip
 ```
 
